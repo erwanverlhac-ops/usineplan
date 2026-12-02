@@ -538,7 +538,7 @@ const CATALOG = [
   {id:"table",      fam:"Process", cat:"equip", shape:"table",    label:"Table de travail inox",       w:2,  d:.8, h:.9,  color:"#c3ccd6", zone:"propre"},
   {id:"cip",        fam:"Process", cat:"equip", shape:"box",      label:"Station NEP (CIP)",           w:2.5,d:1.5,h:2.2, color:"#8fa0b3", zone:"grise"},
   {id:"laveur",     fam:"Process", cat:"equip", shape:"box",      label:"Tunnel de lavage des bacs",   w:5,  d:1.5,h:2,   color:"#8fa0b3", zone:"grise",  sale:true},
-  {id:"lave_bot",   fam:"Process", cat:"equip", shape:"box",      label:"Lave-bottes et lave-mains",   w:1.6,d:1,  h:1.6, color:"#3ecf8e", zone:"blanche", note:"Implanter en travers du passage, commande fémorale ou cellule."},
+  {id:"lave_bot",   fam:"Process", cat:"equip", shape:"boot_wash", label:"Lave-bottes et lave-mains",   w:1.6,d:1,  h:1.6, color:"#3ecf8e", zone:"blanche", note:"Implanter en travers du passage, commande fémorale ou cellule. Passage obligé : lave-mains à l'entrée, brosses semelles et côtés, tourniquet de sortie asservi au lavage des mains."},
 
   /* Boulangerie et pâtisserie */
   {id:"petrin_spi",  fam:"Boulangerie et pâtisserie", cat:"equip", shape:"spiral_mixer", label:"Pétrin spiral 160 kg",       w:1.6,d:1.2,h:1.7, color:"#b6c2cf", zone:"propre", note:"Protection de cuve asservie à la rotation. Prévoir 1,2 m de dégagement pour la sortie de cuve amovible."},
@@ -577,7 +577,7 @@ const CATALOG = [
   {id:"evapo",      fam:"Logistique", cat:"equip", shape:"box",         label:"Évaporateur plafonnier",  w:2,  d:.8, h:.8,  color:"#8fa0b3", zone:"froid", y:3.2, note:"Ne jamais surplomber un produit nu : risque de condensats."},
   {id:"silo",       fam:"Logistique", cat:"equip", shape:"silo",        label:"Silo à ingrédients",      w:3,  d:3,  h:8,   color:"#c3ccd6", zone:"ext"},
   {id:"quai",       fam:"Logistique", cat:"equip", shape:"dock",        label:"Niveleur de quai",        w:3.5,d:2.5,h:1.2, color:"#6b7a8c", zone:"ext"},
-  {id:"bac_dech",   fam:"Logistique", cat:"equip", shape:"box",         label:"Bac à déchets 660 L",     w:1.2,d:.8, h:1.2, color:"#ff5f56", zone:"grise", sale:true},
+  {id:"bac_dech",   fam:"Logistique", cat:"equip", shape:"bin",         label:"Bac à déchets 660 L",     w:1.2,d:.8, h:1.2, color:"#ff5f56", zone:"grise", sale:true},
   {id:"benne_dech", fam:"Logistique", cat:"equip", shape:"benne",       label:"Benne à déchets 15 m³",   w:5.8,d:2.4,h:1.8, color:"#c62828", zone:"ext", sale:true, note:"Benne Ampliroll extérieure avec berce et rouleaux."},
   {id:"transpal",   fam:"Logistique", cat:"equip", shape:"box",         label:"Transpalette électrique", w:1.8,d:.8, h:1.3, color:"#f4b740", zone:"grise"},
   {id:"poste_info", fam:"Logistique", cat:"equip", shape:"desk",        label:"Poste informatique",      w:1.4,d:.8, h:1.6, color:"#5d6c80", zone:"propre"},
@@ -634,13 +634,18 @@ const CATALOG = [
   {id:"transfo", fam:"Projet B5 — utilités et site", cat:"equip", shape:"box", label:"Poste de transformation HT/BT", w:4, d:2.5, h:2.6, color:"#546e7a", zone:"ext", note:"En limite de bâtiment, accessible au gestionnaire de réseau depuis la voirie."},
   {id:"adoucisseur", fam:"Projet B5 — utilités et site", cat:"equip", shape:"cylinder", label:"Adoucisseur d'eau", w:0.9, d:0.9, h:1.8, color:"#80deea", zone:"tech"},
   {id:"cuve_sprinkler", fam:"Projet B5 — utilités et site", cat:"equip", shape:"cylinder", label:"Réserve incendie (sprinklage)", w:8, d:8, h:7, color:"#b71c1c", zone:"ext", note:"Réserve d'eau et local pompes, accessible aux secours depuis la voie périphérique."},
-  {id:"casier", fam:"Projet B5 — utilités et site", cat:"equip", shape:"box", label:"Casiers vestiaire (bloc de 4)", w:1.2, d:0.5, h:1.9, color:"#8b93a0", zone:"tech", note:"Casiers à double compartiment : tenue de ville et tenue de travail séparées."},
+  {id:"casier", fam:"Projet B5 — utilités et site", cat:"equip", shape:"lockers", label:"Casiers vestiaire (bloc de 4)", w:1.2, d:0.5, h:1.9, color:"#8b93a0", zone:"tech", note:"Casiers à double compartiment : tenue de ville et tenue de travail séparées."},
   {id:"rayonnage", fam:"Projet B5 — utilités et site", cat:"equip", shape:"rack", label:"Rayonnage léger", w:2, d:0.6, h:2.2, color:"#4f7fb0", zone:"propre"},
   {id:"gerbeur", fam:"Projet B5 — utilités et site", cat:"equip", shape:"forklift", label:"Gerbeur électrique", w:2, d:0.9, h:2, color:"#f4b740", zone:"grise"},
   {id:"poste_garde", fam:"Projet B5 — utilités et site", cat:"structure", shape:"building", label:"Poste de garde", w:4, d:3, h:2.8, color:"#9aa7b4", zone:"ext", note:"Contrôle des entrées PL, registre des visiteurs."},
   {id:"pont_bascule", fam:"Projet B5 — utilités et site", cat:"equip", shape:"footprint", label:"Pont-bascule 18 m", w:18, d:3, h:0.1, color:"#7b8899", zone:"ext"},
   {id:"cloture", fam:"Projet B5 — utilités et site", cat:"structure", shape:"wall", label:"Clôture de site", w:20, d:0.08, h:2, color:"#6b7a8c", zone:"ext"},
-  {id:"portail", fam:"Projet B5 — utilités et site", cat:"structure", shape:"door", label:"Portail coulissant", w:8, d:0.2, h:2, color:"#f4b740", zone:"ext"},
+  {id:"portail", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portail coulissant motorisé", w:8, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Prévoir la zone de refoulement (longueur du vantail) le long de la clôture, libre de tout obstacle. Feu clignotant, cellules photoélectriques, ouverture manuelle de secours pour les pompiers."},
+  {id:"portail_battant", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portail battant 2 vantaux", w:6, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Débattement des vantaux côté intérieur du site, hors voirie. Butées et verrous de sol en position ouverte."},
+  {id:"portillon", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portillon piéton", w:1.2, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Accès piéton séparé du portail véhicules, relié au cheminement piéton. Gâche électrique et interphone."},
+  {id:"douche", fam:"Projet B5 — utilités et site", cat:"equip", shape:"shower", label:"Douche (cabine individuelle)", w:1, d:1.3, h:2.2, color:"#9fb8c9", zone:"tech", note:"Cabine de 0,9 × 0,9 m minimum, receveur antidérapant, siphon de sol, cloisons stratifiées surélevées pour le nettoyage. Entre tenue de ville et tenue de travail."},
+  {id:"bloc_douches", fam:"Projet B5 — utilités et site", cat:"equip", shape:"shower", label:"Bloc de 4 douches", w:4, d:1.4, h:2.2, color:"#9fb8c9", zone:"tech", note:"Le nombre de cabines suit la longueur (≈ 1 m par cabine). Dimensionner sur l'effectif de l'équipe la plus nombreuse. Banc et patères en façade."},
+  {id:"pt_rassemblement", fam:"Utilités et sécurité", cat:"equip", shape:"assembly", label:"Point de rassemblement", w:6, d:6, h:2.4, color:"#0a8f43", zone:"ext", note:"Évacuation incendie : à l'extérieur, assez loin du bâtiment pour ne pas gêner les secours ni subir les fumées, hors des voies pompiers et des voies PL, rejoint sans traverser de zone dangereuse. Panneau vert de rassemblement visible de loin, effectif compté par les serre-files."},
   {id:"z_echelles", fam:"Zones et sas", cat:"zones", shape:"zone", label:"Rangement échelles et plaques propres", w:24, d:7, h:4, zone:"propre", note:"Échelles et plaques lavées et séchées, rangées en attente de retour au plaquage."},
   {id:"petrin_200", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"spiral_mixer", label:"Pétrin spirale Escher MR 200 (200 kg)", w:2.04, d:1.09, h:1.5, color:"#b6c2cf", zone:"propre", note:"Fiche prof : 2 035 × 1 090 × 1 500 mm (2 075 mm tête levée), cuve amovible 310 L, 200 kg de pâte, 14,7 kW, 1 400 kg."},
   {id:"ligne_boul", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"conveyor", label:"Ligne boulangerie automatisée", w:9.1, d:1.0, h:1.6, color:"#8fa0b3", zone:"propre", note:"Plan prof : 9,1 × 1,0 m. 2 400 p/h (4 800 en petites pièces), 6,15 kW."},
@@ -806,7 +811,7 @@ function hasPoints(o){ return !!(o && o.points); }
    sorte qu'elle suit ensuite le mur si celui-ci bouge ou pivote. */
 /* Une cloison vitrée a la forme « window » mais reste une paroi : on
    désigne donc les menuiseries par leur type, pas par leur symbole. */
-const MENUIS_IDS = ["porte_batt", "porte_rap", "porte_iso", "porte_sect", "oculus", "fenetre"];
+const MENUIS_IDS = ["porte_batt", "porte_rap", "porte_iso", "porte_sect", "oculus", "fenetre", "portail", "portail_battant", "portillon"];
 function isMenuiserie(o){
   const d = BY_ID[o.type];
   return !!d && (d.shape === "door" || MENUIS_IDS.indexOf(o.type) >= 0);
@@ -1140,6 +1145,46 @@ function k2dLigne(g, o, x, y, W, H, col){
   });
 }
 
+
+/* ---- Symboles 2D des éléments non machines (v17) ---- */
+function rr2(g, x, y, w, h, r){
+  g.beginPath(); r = Math.max(0, Math.min(r, w/2, h/2));
+  if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h);
+}
+/* Pictogramme « point de rassemblement » (carré vert, flèches vers un groupe de personnes). */
+function pictoRassemblement(g, cx, cy, S){
+  const a = S/2;
+  g.save();
+  g.fillStyle = "#0a8f43"; rr2(g, cx - a, cy - a, S, S, S*.09); g.fill();
+  g.strokeStyle = "#ffffff"; g.lineWidth = Math.max(.8, S*.035);
+  rr2(g, cx - a + S*.06, cy - a + S*.06, S*.88, S*.88, S*.06); g.stroke();
+  g.fillStyle = "#ffffff"; g.strokeStyle = "#ffffff";
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(c => {
+    const dx = -c[0]/Math.SQRT2, dy = -c[1]/Math.SQRT2;
+    const tx = cx + c[0]*a*.43, ty = cy + c[1]*a*.43, L = S*.13, hw = S*.075;
+    const bx = tx - dx*L, by = ty - dy*L;
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(bx - dy*hw, by + dx*hw); g.lineTo(bx + dy*hw, by - dx*hw); g.closePath(); g.fill();
+    g.lineWidth = Math.max(.8, S*.045); g.beginPath(); g.moveTo(bx, by); g.lineTo(cx + c[0]*a*.78, cy + c[1]*a*.78); g.stroke();
+  });
+  [-1, 0, 1].forEach(k => {
+    const hx = cx + k*S*.12, up = k === 0 ? S*.025 : 0;
+    g.beginPath(); g.arc(hx, cy - S*.085 - up, S*.045, 0, 6.2832); g.fill();
+    rr2(g, hx - S*.045, cy - S*.03 - up, S*.09, S*.17, S*.03); g.fill();
+  });
+  g.restore();
+}
+/* Pictogramme RIA (carré rouge, dévidoir). */
+function pictoRIA(g, cx, cy, S){
+  const a = S/2;
+  g.fillStyle = "#c62828"; rr2(g, cx - a, cy - a, S, S, S*.12); g.fill();
+  g.strokeStyle = "#7f1010"; g.lineWidth = 1.1; g.stroke();
+  g.strokeStyle = "#ffffff"; g.lineWidth = Math.max(1, S*.08);
+  g.beginPath(); g.arc(cx - S*.06, cy, S*.27, 0, 6.2832); g.stroke();
+  g.lineWidth = Math.max(.8, S*.05);
+  g.beginPath(); g.arc(cx - S*.06, cy, S*.12, 0, 6.2832); g.stroke();
+  g.beginPath(); g.moveTo(cx - S*.06 + S*.27, cy); g.quadraticCurveTo(cx + S*.36, cy, cx + S*.34, cy + S*.32); g.stroke();
+}
+
 function drawShape(g, def, o, W, H, thumb){
   const col = colorOf(o), z = zoneOf(o);
   const x = -W/2, y = -H/2;
@@ -1182,6 +1227,21 @@ function drawShape(g, def, o, W, H, thumb){
       g.stroke(); break;
     }
     case "wall": {
+      if (o.type === "cloture"){                         // clôture : poteaux et panneaux grillagés
+        const hz = W >= H, L = hz ? W : H, s = L / Math.max(o.w, o.d, .01);
+        g.save(); if (!hz) g.rotate(Math.PI/2);
+        const lx = -L/2, e = Math.max(1.4, Math.min(W, H));
+        g.strokeStyle = col; g.lineWidth = e; g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx + L, 0); g.stroke();
+        if (s*.2 > 2.5){
+          g.strokeStyle = hexA(col, .55); g.lineWidth = .7; g.beginPath();
+          for (let i = 0; i < L; i += s*.2){ g.moveTo(lx + i, -e*1.4); g.lineTo(lx + i, e*1.4); }
+          g.stroke();
+        }
+        const pas = Math.max(6, s*2.5), pr = Math.max(1.6, Math.min(4, s*.08));
+        g.fillStyle = shade(col, -.35);
+        for (let i = 0; i <= L + .01; i += pas) g.fillRect(lx + Math.min(i, L) - pr, -pr, pr*2, pr*2);
+        g.restore(); break;
+      }
       g.fillStyle = col; g.fillRect(x, y, W, H);
       g.strokeStyle = "#3f4855"; g.lineWidth = 1; g.strokeRect(x, y, W, H);
       if (Math.min(W,H) > 5){
@@ -1192,12 +1252,186 @@ function drawShape(g, def, o, W, H, thumb){
       }
       break;
     }
-    case "door": {
+    case "door": {                                       // symbole propre à chaque type de porte
+      const s = W / Math.max(o.w, .01), jb = Math.max(1.5, Math.min(W*.08, s*.1)), Hh = Math.max(H, 2);
+      const lx = x + jb, lw = Math.max(.5, W - 2*jb), yc = 0, fc = "#4a5562";
+      g.fillStyle = "#eef1f5"; g.fillRect(x, -Hh/2, W, Hh);                    // baie
+      g.fillStyle = fc; g.fillRect(x, -Hh/2, jb, Hh); g.fillRect(x + W - jb, -Hh/2, jb, Hh);   // dormant
+      g.lineCap = "round";
+      if (o.type === "porte_batt"){                                           // va-et-vient 2 vantaux
+        const r = lw/2;
+        g.strokeStyle = col; g.lineWidth = Math.max(1.6, Hh*.5);
+        g.beginPath(); g.moveTo(lx, yc); g.lineTo(lx + r - 1, yc); g.moveTo(lx + lw, yc); g.lineTo(lx + r + 1, yc); g.stroke();
+        g.strokeStyle = hexA(shade(col, -.3), .8); g.lineWidth = 1; g.setLineDash([3, 3]);
+        g.beginPath();
+        g.moveTo(lx + r, yc); g.arc(lx, yc, r, 0, Math.PI/2); g.moveTo(lx + r, yc); g.arc(lx, yc, r, 0, -Math.PI/2, true);
+        g.moveTo(lx + lw - r, yc); g.arc(lx + lw, yc, r, Math.PI, Math.PI/2, true); g.moveTo(lx + lw - r, yc); g.arc(lx + lw, yc, r, Math.PI, 1.5*Math.PI);
+        g.stroke(); g.setLineDash([]);
+      } else if (o.type === "porte_iso"){                                     // coulissante isotherme
+        const ep = Math.max(3, s*.12);
+        g.strokeStyle = hexA(fc, .7); g.lineWidth = 1; g.setLineDash([4, 3]);
+        g.beginPath(); g.moveTo(x - lw, Hh/2 + ep/2); g.lineTo(x + W, Hh/2 + ep/2); g.stroke(); g.setLineDash([]);   // rail
+        g.fillStyle = col; g.fillRect(lx - lw*.35, Hh/2, lw*1.05, ep);
+        g.strokeStyle = shade(col, -.4); g.lineWidth = 1; g.strokeRect(lx - lw*.35, Hh/2, lw*1.05, ep);
+        g.strokeStyle = shade(col, -.45); g.lineWidth = 1.2; g.beginPath();                                       // sens d'ouverture
+        const ay = Hh/2 + ep + Math.max(4, ep*.8);
+        g.moveTo(lx + lw*.55, ay); g.lineTo(lx + lw*.05, ay); g.moveTo(lx + lw*.05 + 4, ay - 3); g.lineTo(lx + lw*.05, ay); g.lineTo(lx + lw*.05 + 4, ay + 3);
+        g.stroke();
+      } else if (o.type === "porte_rap" || o.type === "porte_sect"){         // rapide (enroulable) ou sectionnelle
+        const gw = jb*1.5;
+        g.fillStyle = fc; g.fillRect(x, -Hh/2 - 1, gw, Hh + 2); g.fillRect(x + W - gw, -Hh/2 - 1, gw, Hh + 2);
+        g.strokeStyle = col; g.lineWidth = Math.max(2, Hh*.45);
+        g.beginPath(); g.moveTo(x + gw, yc); g.lineTo(x + W - gw, yc); g.stroke();
+        g.strokeStyle = shade(col, -.45); g.lineWidth = .8; g.beginPath();
+        const pas = Math.max(4, lw/8);
+        for (let i = x + gw + pas; i < x + W - gw; i += pas){ g.moveTo(i, -Hh*.3); g.lineTo(i, Hh*.3); }
+        g.stroke();
+        if (o.type === "porte_sect"){                                         // rails au plafond, côté intérieur
+          const dp = Math.min(lw*.9, s*(o.h || 3.5));
+          g.strokeStyle = hexA(fc, .6); g.lineWidth = 1; g.setLineDash([5, 3]);
+          g.strokeRect(x + gw*.5, -Hh/2 - dp, W - gw, dp); g.setLineDash([]);
+        }
+      } else {                                                                // porte pivotante simple
+        g.strokeStyle = col; g.lineWidth = Math.max(1.6, Hh*.5);
+        g.beginPath(); g.moveTo(lx, yc); g.lineTo(lx, yc + lw); g.stroke();
+        g.strokeStyle = hexA(shade(col, -.3), .8); g.lineWidth = 1; g.setLineDash([3, 3]);
+        g.beginPath(); g.arc(lx, yc, lw, 0, Math.PI/2); g.stroke(); g.setLineDash([]);
+      }
+      g.lineCap = "butt"; break;
+    }
+    case "gate": {                                       // portails et portillon
+      const s = W / Math.max(o.w, .01), ps = Math.max(3, Math.min(9, s*.18)), Hh = Math.max(H, 2);
+      const lx = x + ps, lw = Math.max(.5, W - 2*ps), fc = "#2b333d";
+      const barres = (x0, y0, x1, y1) => {                                    // vantail ajouré vu de dessus
+        g.strokeStyle = shade(col, -.35); g.lineWidth = Math.max(3.2, Hh*1.1);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        g.strokeStyle = shade(col, .35); g.lineWidth = Math.max(1.6, Hh*.55);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        const L = Math.hypot(x1 - x0, y1 - y0), n = Math.floor(L / Math.max(3, s*.25));
+        g.strokeStyle = "#ffffff"; g.lineWidth = .6; g.beginPath();
+        for (let i = 1; i < n; i++){ const t = i/n, px = x0 + (x1 - x0)*t, py = y0 + (y1 - y0)*t; g.moveTo(px - .01, py); g.lineTo(px + .01, py); }
+        g.stroke();
+      };
+      g.setLineDash([]);
+      g.fillStyle = hexA("#f4b740", .28); g.fillRect(lx, -Math.max(4, s*.35), lw, 2*Math.max(4, s*.35));   // baie d'accès
+      if (o.type === "portail_battant" || o.type === "portillon"){
+        const nb = o.type === "portillon" ? 1 : 2, r = lw/nb;
+        barres(lx, 0, lx + r - (nb > 1 ? 1 : 0), 0);
+        if (nb > 1) barres(lx + lw, 0, lx + r + 1, 0);
+        g.strokeStyle = hexA(col, .8); g.lineWidth = 1; g.setLineDash([4, 3]); g.beginPath();
+        g.moveTo(lx + r, 0); g.arc(lx, 0, r, 0, Math.PI/2);
+        if (nb > 1){ g.moveTo(lx + lw - r, 0); g.arc(lx + lw, 0, r, Math.PI, Math.PI/2, true); }
+        g.stroke(); g.setLineDash([]);
+      } else {                                                                // coulissant : vantail fermé + refoulement
+        g.strokeStyle = hexA(col, .55); g.lineWidth = 1; g.setLineDash([6, 4]);
+        g.strokeRect(x - lw - ps, -Hh/2 - 2, lw, Hh + 4); g.setLineDash([]);
+        barres(lx, 0, lx + lw, 0);
+        g.strokeStyle = shade(col, -.2); g.lineWidth = 1.2; g.beginPath();
+        const ay = Hh/2 + Math.max(5, s*.35), ax = lx + lw*.5;
+        g.moveTo(ax + lw*.25, ay); g.lineTo(ax - lw*.25, ay); g.moveTo(ax - lw*.25 + 4, ay - 3); g.lineTo(ax - lw*.25, ay); g.lineTo(ax - lw*.25 + 4, ay + 3);
+        g.stroke();
+        g.fillStyle = "#cfd8dc"; g.strokeStyle = fc; g.lineWidth = .8;                                     // motorisation
+        const mw = Math.max(4, s*.35), mh = Math.max(3, s*.3);
+        g.fillRect(x - mw*.2, Hh/2 + 1, mw, mh); g.strokeRect(x - mw*.2, Hh/2 + 1, mw, mh);
+      }
+      g.fillStyle = fc; g.fillRect(x, -ps/2, ps, ps); g.fillRect(x + W - ps, -ps/2, ps, ps);           // poteaux
+      if (!(o.type === "portail_battant" || o.type === "portillon")){ g.fillStyle = "#ff9800"; g.beginPath(); g.arc(x + ps/2, 0, Math.max(1.2, ps*.25), 0, 6.2832); g.fill(); }
+      break;
+    }
+    case "shower": {                                     // douches : cabines, receveurs, siphons, pommeaux
+      const s = W / Math.max(o.w, .01), n = Math.max(1, Math.round(o.w / .95)), cw = W/n;
+      const cd = Math.min(H, s*1.0), front = H - cd;
+      g.fillStyle = "#dcebf3"; g.fillRect(x, y, W, cd);
+      if (s*.2 > 3){
+        g.strokeStyle = "rgba(120,150,170,.35)"; g.lineWidth = .6; g.beginPath();
+        for (let i = s*.2; i < W; i += s*.2){ g.moveTo(x + i, y); g.lineTo(x + i, y + cd); }
+        for (let j = s*.2; j < cd; j += s*.2){ g.moveTo(x, y + j); g.lineTo(x + W, y + j); }
+        g.stroke();
+      }
+      g.fillStyle = "#7b8a99"; g.fillRect(x, y, W, Math.max(1.5, s*.06));                               // mur carrelé
+      for (let i = 0; i < n; i++){
+        const cx = x + cw*(i + .5);
+        g.fillStyle = "#5c6a78"; g.beginPath(); g.arc(cx, y + cd*.55, Math.max(1.2, s*.05), 0, 6.2832); g.fill();   // siphon
+        g.fillStyle = "#b0bec5"; g.beginPath(); g.arc(cx, y + Math.max(3, s*.18), Math.max(1.8, s*.09), 0, 6.2832); g.fill();   // pommeau
+        g.strokeStyle = "#78909c"; g.lineWidth = .8; g.stroke();
+        g.strokeStyle = col; g.lineWidth = 1; g.setLineDash([3, 2]);                                   // rideau
+        g.beginPath(); g.moveTo(x + cw*i + cw*.06, y + cd); g.lineTo(x + cw*(i + 1) - cw*.3, y + cd); g.stroke(); g.setLineDash([]);
+      }
+      g.strokeStyle = shade(col, -.35); g.lineWidth = Math.max(1.5, s*.04); g.beginPath();                  // cloisons
+      for (let i = 0; i <= n; i++){ g.moveTo(x + cw*i, y); g.lineTo(x + cw*i, y + cd); }
+      g.stroke();
+      if (front > 3){
+        g.fillStyle = "#eef2f5"; g.fillRect(x, y + cd, W, front);
+        g.fillStyle = "#c9a96a"; g.fillRect(x + W*.05, y + H - Math.min(front*.8, s*.32) - 1, W*.9, Math.min(front*.8, s*.32));   // banc
+      }
+      g.strokeStyle = "#5d6c80"; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      break;
+    }
+    case "assembly": {                                   // point de rassemblement : marquage au sol + panneau
+      g.fillStyle = hexA("#0a8f43", .13); rr2(g, x, y, W, H, Math.min(W, H)*.12); g.fill();
+      g.strokeStyle = "#0a8f43"; g.lineWidth = 1.6; g.setLineDash([6, 4]); g.stroke(); g.setLineDash([]);
+      if (!thumb && Math.min(W, H) > 30){
+        g.strokeStyle = hexA("#0a8f43", .5); g.lineWidth = 1;
+        g.beginPath(); g.arc(0, 0, Math.min(W, H)*.42, 0, 6.2832); g.stroke();
+      }
+      const S0 = thumb ? Math.min(W, H)*.9 : Math.max(20, Math.min(W, H)*.55);
+      pictoRassemblement(g, 0, 0, S0);
+      break;
+    }
+    case "boot_wash": {                                  // lave-bottes à passage obligé + lave-mains + tourniquet
+      const s = W / Math.max(o.w, .01), jb = Math.min(H*.2, Math.max(2, s*.16));
+      g.fillStyle = "#5c6a78"; rr2(g, x, y, W, H, Math.min(3, W*.05)); g.fill();
+      g.save(); g.clip();
+      g.strokeStyle = "rgba(255,255,255,.2)"; g.lineWidth = .7; g.beginPath();
+      for (let i = x; i < x + W; i += Math.max(2.5, s*.08)){ g.moveTo(i, y); g.lineTo(i, y + H); }
+      g.stroke(); g.restore();
+      g.strokeStyle = "#2f3a45"; g.lineWidth = 1.2; rr2(g, x, y, W, H, Math.min(3, W*.05)); g.stroke();
+      const xb = x + W*.04, wb = W*.74;
+      [[y, 1], [y + H - jb, -1]].forEach(c => {                               // joues à brosses latérales
+        g.fillStyle = "#cfd7df"; g.fillRect(xb, c[0], wb, jb);
+        g.strokeStyle = "#7d8994"; g.lineWidth = .9; g.strokeRect(xb, c[0], wb, jb);
+        g.strokeStyle = col; g.lineWidth = 1; g.beginPath();
+        const yb = c[1] > 0 ? c[0] + jb : c[0];
+        for (let i = xb + 2; i < xb + wb - 1; i += Math.max(2, s*.05)){ g.moveTo(i, yb); g.lineTo(i, yb + c[1]*Math.max(2, jb*.5)); }
+        g.stroke();
+      });
+      g.fillStyle = hexA(col, .85);                                           // brosses de semelle
+      [.3, .55].forEach(t => { rr2(g, x + W*t - Math.max(1.5, s*.05), y + jb + 2, Math.max(3, s*.1), H - 2*jb - 4, 2); g.fill(); });
+      g.strokeStyle = "#ffffff"; g.lineWidth = 1.4; g.beginPath();           // sens de passage
+      const ay = 0, a0 = x + W*.1, a1 = x + W*.74;
+      g.moveTo(a0, ay); g.lineTo(a1, ay); g.moveTo(a1 - 5, ay - 4); g.lineTo(a1, ay); g.lineTo(a1 - 5, ay + 4); g.stroke();
+      const lmw = Math.max(5, s*.34), lmh = Math.max(4, s*.3);               // lave-mains (entrée, côté +)
+      g.fillStyle = "#e3e8ec"; rr2(g, x + W*.06, y + H - jb - lmh*.6, lmw, lmh, 2); g.fill();
+      g.strokeStyle = "#7d8994"; g.lineWidth = .9; g.stroke();
+      g.fillStyle = "#90a4ae"; g.beginPath(); g.ellipse(x + W*.06 + lmw/2, y + H - jb - lmh*.6 + lmh*.45, lmw*.32, lmh*.28, 0, 0, 6.2832); g.fill();
+      g.fillStyle = "#1e88e5"; g.beginPath(); g.arc(x + W*.06 + lmw/2, y + H - jb - lmh*.6 + lmh*.45, Math.max(1, lmw*.08), 0, 6.2832); g.fill();
+      const tx = x + W*.88, ty = y + jb + Math.max(3, s*.12), tr = Math.min(H*.32, Math.max(4, s*.3));    // tourniquet de sortie
+      g.fillStyle = "#cfd7df"; g.beginPath(); g.arc(tx, ty, Math.max(2, s*.08), 0, 6.2832); g.fill();
+      g.strokeStyle = "#cfd7df"; g.lineWidth = 1.4; g.beginPath();
+      [Math.PI/2, Math.PI/2 + 2.094, Math.PI/2 + 4.189].forEach(a => { g.moveTo(tx, ty); g.lineTo(tx + Math.cos(a)*tr, ty + Math.sin(a)*tr); });
+      g.stroke();
+      break;
+    }
+    case "lockers": {                                    // casiers : portes, double compartiment
+      const s = W / Math.max(o.w, .01), n = Math.max(1, Math.round(o.w / .3)), cw = W/n;
       g.fillStyle = col; g.fillRect(x, y, W, H);
-      g.strokeStyle = shade(col,-.4); g.lineWidth = 1; g.strokeRect(x, y, W, H);
-      g.strokeStyle = hexA(col,.85); g.lineWidth = 1.2; g.setLineDash([3,3]);
-      g.beginPath(); g.moveTo(x, y); g.arc(x, y, Math.min(W, 40), 0, Math.PI/2); g.stroke();
-      g.setLineDash([]); break;
+      g.strokeStyle = shade(col, -.45); g.lineWidth = 1.1; g.strokeRect(x, y, W, H);
+      g.fillStyle = shade(col, .22); g.fillRect(x, y + H*.78, W, H*.22);    // façade
+      g.strokeStyle = shade(col, -.4); g.lineWidth = .8; g.beginPath();
+      for (let i = 1; i < n; i++){ g.moveTo(x + cw*i, y); g.lineTo(x + cw*i, y + H); }
+      g.stroke();
+      if (cw > 5){ g.fillStyle = "#2b333d"; for (let i = 0; i < n; i++) g.fillRect(x + cw*i + cw*.62, y + H*.84, Math.max(1, cw*.18), Math.max(1, H*.08)); }
+      break;
+    }
+    case "bin": {                                        // bac roulant 660 L
+      g.fillStyle = col; rr2(g, x, y, W, H, Math.min(W, H)*.12); g.fill();
+      g.strokeStyle = shade(col, -.45); g.lineWidth = 1.1; g.stroke();
+      g.fillStyle = shade(col, -.18); g.fillRect(x + W*.04, y + H*.04, W*.92, H*.2);               // charnières du couvercle
+      g.strokeStyle = shade(col, -.3); g.lineWidth = .8; g.beginPath();
+      for (let i = 1; i < 4; i++){ g.moveTo(x + W*i/4, y + H*.3); g.lineTo(x + W*i/4, y + H*.9); }
+      g.stroke();
+      g.fillStyle = "#2b333d"; g.fillRect(x + W*.2, y + H - Math.max(1.5, H*.08), W*.6, Math.max(1.5, H*.08));   // poignée
+      break;
     }
     case "window": {
       g.fillStyle = hexA(col,.55); g.fillRect(x, y, W, H);
@@ -1269,16 +1503,25 @@ function drawShape(g, def, o, W, H, thumb){
       g.strokeStyle = shade(col,-.3); g.lineWidth = 1.2; g.strokeRect(x, y, W, H);
       g.fillStyle = shade(col,-.2); g.fillRect(x+W*.15, y+H*.1, W*.7, H*.28); break;
     }
-    case "sink": {
-      g.fillStyle = shade(col, .15); g.fillRect(x, y, W, H);
-      g.strokeStyle = shade(col, -.4); g.lineWidth = 1.2; g.strokeRect(x, y, W, H);
-      const bw = W * .38, bh = H * .7, by = y + H * .18;
-      g.fillStyle = shade(col, -.2);
-      g.fillRect(x + W * .06, by, bw, bh);
-      g.fillRect(x + W * .48, by, bw, bh);
-      g.strokeStyle = shade(col, -.45); g.lineWidth = 1;
-      g.strokeRect(x + W * .06, by, bw, bh); g.strokeRect(x + W * .48, by, bw, bh);
-      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + W * .46, y + H * .1, 2.2, 0, 6.2832); g.fill();
+    case "sink": {                                       // plonge inox 2 bacs, dosseret, robinets col de cygne, commande fémorale
+      const r = Math.min(4, W*.05, H*.08);
+      g.fillStyle = shade(col, .2); rr2(g, x, y, W, H, r); g.fill();
+      g.strokeStyle = shade(col, -.45); g.lineWidth = 1.2; g.stroke();
+      const ds = Math.max(1.5, H*.1);
+      g.fillStyle = shade(col, -.15); g.fillRect(x, y, W, ds);                                     // dosseret
+      const bw = W*.38, bh = H*.6, by = y + H*.25;
+      [x + W*.06, x + W*.56].forEach(bx => {
+        const rb = Math.min(5, bw*.15, bh*.2);
+        g.fillStyle = shade(col, -.28); rr2(g, bx, by, bw, bh, rb); g.fill();
+        g.strokeStyle = shade(col, -.5); g.lineWidth = 1; g.stroke();
+        g.fillStyle = shade(col, -.12); rr2(g, bx + bw*.08, by + bh*.1, bw*.84, bh*.8, rb*.8); g.fill();   // fond du bac
+        g.fillStyle = "#37474f"; g.beginPath(); g.arc(bx + bw/2, by + bh/2, Math.max(1.2, Math.min(bw, bh)*.08), 0, 6.2832); g.fill();   // bonde
+        const tx = bx + bw/2, ty = y + ds + Math.max(1.5, H*.06);                                     // robinet col de cygne
+        g.strokeStyle = "#eceff1"; g.lineWidth = Math.max(1.2, H*.04); g.lineCap = "round";
+        g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx, by + bh*.28); g.stroke(); g.lineCap = "butt";
+        g.fillStyle = "#eceff1"; g.beginPath(); g.arc(tx, ty, Math.max(1.4, H*.05), 0, 6.2832); g.fill();
+        g.fillStyle = "#455a64"; g.fillRect(tx - Math.max(2, bw*.12), y + H - Math.max(1.5, H*.07), Math.max(4, bw*.24), Math.max(1.5, H*.07));   // genouillère
+      });
       break;
     }
     case "charger": {
@@ -1969,6 +2212,7 @@ function drawShape(g, def, o, W, H, thumb){
     /* Sécurité : symbole de taille fixe, comme sur un plan d'évacuation.
        Une bouteille de 6 kg à l'échelle serait invisible au zoom courant. */
     case "extinguisher": {
+      if (o.type === "ria"){ pictoRIA(g, 0, 0, thumb ? Math.min(W, H)*.95 : 15); break; }
       const R = thumb ? Math.min(W, H)*.42 : 7.5;
       g.fillStyle = col; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
       g.strokeStyle = "#7f1010"; g.lineWidth = 1.2;
@@ -3177,16 +3421,6 @@ function kTunnelLavage(g, w, d, h, col){
   kCylI(g, .14, h*.2, -lc*.3, .12 + h*.8 + h*.1, 0, "y", 14);               // extraction des buées
   kPupitre(g, lc/2 - .3, h*.7, d/2 + .07, .8);
 }
-function kLaveBottes(g, w, d, h, col){
-  kBox(g, w, .08, d, "#5c6a78", 0, .04, 0);                                 // caillebotis
-  [-1, 1].forEach(k => {
-    kInox(g, w*.85, h*.34, .18, -w*.05, .08 + h*.17, k*(d/2 - .09));        // joues à brosses
-    kCyl(g, .09, w*.7, col, -w*.05, .26, k*(d/2 - .24), "x", 14);           // brosses
-    kCylI(g, .025, w*.85, -w*.05, h*.62, k*(d/2 - .09), "x", 10);           // mains courantes
-  });
-  kInox(g, .36, .22, d*.6, w/2 - .2, h*.72, 0);                             // lave-mains
-  kBox(g, .12, .2, .08, "#f5f5f5", w/2 - .1, h*.92, 0);                     // distributeur
-}
 function kArmoireFroide(g, w, d, h, col){
   kJambes(g, w*.9, d*.8, .1, 3);
   kInox(g, w, h*.84, d, 0, .1 + h*.42, 0);
@@ -3395,6 +3629,272 @@ function kChaussette(g, w, d, h, col){
     kBox(g, .01, .18, .01, "#5c6a78", x, 2*r + .09, 0);
   }
   kBox(g, L, .012, .012, "#5c6a78", 0, 2*r + .18, 0);                       // câble porteur
+}
+
+
+/* =====================================================================
+   Éléments non machines (v17) : hygiène, sanitaires, menuiseries, sécurité
+   ===================================================================== */
+/* Lave-bottes à passage obligé : bac et caillebotis, joues à brosses
+   verticales, brosses de semelle, lave-mains sans contact à l'entrée,
+   bidon de désinfectant et tourniquet de sortie asservi. Passage selon x. */
+function kLaveBottes(g, w, d, h, col){
+  const jd = Math.min(.17, d*.18), hj = .44, xb = -w*.08, wb = w*.76;
+  kInox(g, w, .1, d, 0, .05, 0, K_INOX_F);                                  // bac de rétention
+  kBox(g, w*.97, .02, d - 2*jd, "#4e5a66", 0, .11, 0);                      // caillebotis
+  const nb = Math.max(4, Math.round(w/.07));
+  for (let i = 0; i < nb; i++) kBox(g, .012, .022, d - 2*jd, "#2f3a45", -w*.485 + w*.97*(i + .5)/nb, .125, 0);
+  [-1, 1].forEach(k => {
+    const zj = k*(d/2 - jd/2);
+    kInox(g, wb, hj, jd, xb, .1 + hj/2, zj);                                 // joue (carter des brosses)
+    kInox(g, wb, .03, jd*1.1, xb, .1 + hj + .015, zj, K_INOX_F);
+    for (let i = 0; i < 4; i++){                                              // brosses verticales
+      const x = xb - wb/2 + wb*(i + .5)/4;
+      kCyl(g, .055, hj*.8, col, x, .1 + hj*.45, zj - k*(jd/2 + .04), "y", 14);
+      kCylI(g, .012, hj*.85, x, .1 + hj*.45, zj - k*(jd/2 + .04), "y", 8, K_INOX_F);
+    }
+    [-w/2 + .06, w*.3].forEach(x => kCylI(g, .022, h*.6 - .1 - hj, x, .1 + hj + (h*.6 - .1 - hj)/2, zj, "y", 10));   // montants
+    kCylI(g, .025, w*.8 - .06, (-w/2 + .06 + w*.3)/2, h*.6, zj, "x", 10);                                   // main courante
+  });
+  [xb - wb*.18, xb + wb*.18].forEach(x => kCyl(g, .05, d - 2*jd - .06, col, x, .17, 0, "z", 14));                  // brosses de semelle
+  const zl = d/2 - jd/2, xl = -w/2 + .24;                                     // lave-mains à l'entrée
+  kInox(g, .3, h - .1 - hj - .1, .12, xl, .1 + hj + (h - .2 - hj)/2, zl + jd/2 - .06);
+  kInox(g, .34, .12, .28, xl, .9, zl - .1);                                  // vasque
+  kBox(g, .26, .01, .2, "#90a4ae", xl, .965, zl - .1);
+  kCylI(g, .014, .14, xl, 1.02, zl + .02, "y", 8);                           // bec
+  kCylI(g, .012, .1, xl, 1.09, zl - .03, "z", 8);
+  kBox(g, .04, .03, .02, K_NOIR, xl - .1, 1.0, zl + .015);                   // cellule de détection
+  kBox(g, .12, .2, .09, "#f5f5f5", xl + .08, h*.82, zl + .01);              // distributeur de savon
+  kBox(g, .06, .03, .03, "#1e88e5", xl + .08, h*.75, zl - .03);
+  const xs = w/2 - .13, zs = -(d/2 - .14);                                    // tourniquet de sortie
+  kInox(g, .18, .95, .2, xs, .1 + .475, zs);
+  kCyl(g, .05, .1, K_NOIR, xs, .96, zs + .14, "z", 14);
+  const tr = new THREE.Group(); tr.position.set(xs, .96, zs + .19);
+  for (let i = 0; i < 3; i++){
+    const a = new THREE.Group(); a.rotation.z = i*2.0944 - Math.PI/2;
+    kCylI(a, .018, Math.min(.5, d*.5), 0, Math.min(.5, d*.5)/2, 0, "y", 8);
+    tr.add(a);
+  }
+  tr.rotation.y = -Math.PI/2; g.add(tr);
+  kBox(g, .2, .3, .14, "#1e88e5", xs, .25, d/2 - .12);                       // bidon de désinfectant
+  kBox(g, .14, .12, .1, "#eceff1", xs, .47, d/2 - .12);                     // pompe doseuse
+}
+/* Plonge inox 2 bacs : bacs emboutis réellement creux, dosseret, robinets
+   col de cygne, genouillères (commande fémorale), siphons, étagère basse. */
+function kEvier(g, w, d, h, col){
+  const tp = .04, bw = w*.38, bd = d*.6, zc = d*.06, pb = .24, ytop = h - tp/2;
+  kJambes(g, w*.96, d*.8, h - tp, 1.2);
+  kInox(g, w*.92, .025, d*.8, 0, .2, 0, K_INOX_F);                          // étagère basse
+  const xcs = [-w*.22, w*.22];
+  const z0 = -d/2, zA = zc - bd/2, zB = zc + bd/2, z1 = d/2;
+  kInox(g, w, tp, zA - z0, 0, ytop, (z0 + zA)/2);                           // plan : bande arrière
+  kInox(g, w, tp, z1 - zB, 0, ytop, (zB + z1)/2);                           //          bande avant
+  const xe = [-w/2, xcs[0] - bw/2, xcs[0] + bw/2, xcs[1] - bw/2, xcs[1] + bw/2, w/2];
+  [[0, 1], [2, 3], [4, 5]].forEach(p => kInox(g, xe[p[1]] - xe[p[0]], tp, bd, (xe[p[0]] + xe[p[1]])/2, ytop, zc));
+  kInox(g, w, .03, .03, 0, h + .012, d/2 - .015);                           // bord tombé avant
+  kInox(g, w, .22, .03, 0, h + .11, -d/2 + .015);                           // dosseret
+  xcs.forEach(xc => {
+    kInox(g, bw, .015, bd, xc, h - tp - pb, zc, K_INOX_F);                   // fond du bac
+    [-1, 1].forEach(k => kInox(g, bw, pb, .012, xc, h - tp - pb/2, zc + k*bd/2, K_INOX_F));
+    [-1, 1].forEach(k => kInox(g, .012, pb, bd, xc + k*bw/2, h - tp - pb/2, zc, K_INOX_F));
+    kCyl(g, .035, .006, K_NOIR, xc, h - tp - pb + .01, zc, "y", 14);        // bonde
+    kCyl(g, .022, .3, "#d5d9dd", xc, h - tp - pb - .15, zc, "y", 10);        // siphon
+    kCyl(g, .022, d*.4, "#d5d9dd", xc, h - tp - pb - .3, zc - d*.2, "z", 10);
+    const zt = -d/2 + .07;                                                    // robinet col de cygne
+    kCylI(g, .028, .03, xc, h + .015, zt, "y", 12);
+    kCylI(g, .014, .28, xc, h + .16, zt, "y", 10);
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(.09, .013, 8, 18, Math.PI), kShiny(K_INOX));
+    arc.rotation.y = Math.PI/2; arc.position.set(xc, h + .3, zt + .09); g.add(arc);
+    kCylI(g, .012, .07, xc, h + .265, zt + .18, "y", 8);
+    kInox(g, .16, .13, .02, xc, h - .21, d/2 + .025);                         // genouillère
+    kBox(g, .1, .08, .07, "#37474f", xc, h - .17, d/2 - .03);
+  });
+}
+/* Extincteur sur support, avec panneau de signalisation ; RIA en armoire vitrée. */
+function kExtincteur(g, w, d, h, col){
+  const r = Math.min(w, d)*.42, hb = h*.66;
+  kBox(g, Math.max(w, .3), .02, Math.max(d, .25), "#2b3036", 0, .01, 0);   // socle
+  kCyl(g, r, hb, col, 0, .04 + hb/2, 0, "y", 20, kShiny(col));
+  kSph(g, r, r*.55, r, col, 0, .04 + hb, 0, kShiny(col));
+  kCyl(g, r*1.01, hb*.28, "#f5f5f5", 0, .04 + hb*.5, 0, "y", 20);          // étiquette
+  kCyl(g, r*.32, h*.08, "#2b3036", 0, .04 + hb + r*.5, 0, "y", 12);        // tête
+  kBox(g, r*1.4, .02, r*.35, "#2b3036", r*.3, .04 + hb + r*.5 + h*.05, 0); // poignée
+  kCyl(g, r*.25, .01, "#eceff1", r*.32, .04 + hb + r*.4, r*.3, "z", 12);   // manomètre
+  const tuyau = new THREE.Mesh(new THREE.TorusGeometry(r*1.15, .012, 6, 16, Math.PI*.9), mat("#1f2328"));
+  tuyau.rotation.y = Math.PI/2; tuyau.position.set(-r*.9, .04 + hb*.6, 0); g.add(tuyau);
+  const ph = h + .55;
+  kCyl(g, .018, ph, "#9aa3ad", 0, ph/2, -Math.max(d, .25)/2 + .02, "y", 8);   // potelet du panneau
+  kBox(g, .3, .3, .02, "#c62828", 0, ph - .1, -Math.max(d, .25)/2 + .04);
+  kBox(g, .08, .16, .022, "#ffffff", 0, ph - .12, -Math.max(d, .25)/2 + .04);
+}
+function kRIA(g, w, d, h, col){
+  const hc = h*.82, y0 = h - hc, e = .03;
+  kBox(g, w, hc, e, col, 0, y0 + hc/2, -d/2 + e/2);                        // fond
+  [-1, 1].forEach(k => kBox(g, e, hc, d, col, k*(w/2 - e/2), y0 + hc/2, 0));
+  [y0 + e/2, h - e/2].forEach(y => kBox(g, w, e, d, col, 0, y, 0));
+  const R = Math.min(w, hc)*.3;
+  const tambour = new THREE.Mesh(new THREE.TorusGeometry(R, R*.28, 10, 28), mat("#b71c1c"));
+  tambour.position.set(0, y0 + hc*.55, 0); g.add(tambour);
+  kCyl(g, R*.6, d*.5, "#eceff1", 0, y0 + hc*.55, 0, "z", 20);
+  kCyl(g, .025, .2, K_NOIR, R*.9, y0 + hc*.2, d*.1, "y", 8);               // lance
+  kBox(g, w - e*2, hc - e*2, .01, K_VITRE, 0, y0 + hc/2, d/2 - .005, kGlass());   // porte vitrée
+  kBox(g, .03, hc*.3, .03, "#eceff1", w/2 - .08, y0 + hc*.5, d/2 + .01);
+  kBox(g, .3, .3, .02, "#c62828", 0, h + .3, -d/2 + .02);                  // panneau
+  kCyl(g, .08, .022, "#ffffff", 0, h + .3, -d/2 + .035, "z", 16);
+}
+/* Portes : dormant, puis vantail selon le type. Construites dans l'épaisseur
+   du mur (d), façade +z. */
+function kPorte3D(g, w, d, h, col, o){
+  const t = o.type, fc = "#5b6673", jb = Math.min(.1, w*.06), lw = w - 2*jb, lh = h - .08;
+  kBox(g, w*1.04, .03, d*1.6, shade(col, -.3), 0, .015, 0);                 // seuil
+  [-1, 1].forEach(k => kBox(g, jb, h, d*1.04, fc, k*(w/2 - jb/2), h/2, 0));
+  kBox(g, w, .08, d*1.04, fc, 0, h - .04, 0);
+  if (t === "porte_batt"){
+    [-1, 1].forEach(k => {
+      const x = k*lw/4, pw = lw/2 - .015;
+      kBox(g, pw, lh - .02, d*.95, col, x, (lh - .02)/2 + .01, 0);
+      kCyl(g, Math.min(.16, pw*.25), d*.99, K_VITRE, x, lh*.68, 0, "z", 22, mat("#9cc7e4", {transparent:true, opacity:.75}));   // oculus
+      kInox(g, pw*.9, .28, d*.97, x, .16, 0);                                 // plaque de propreté
+      kInox(g, .1, .3, d*.99, x - k*(pw/2 - .1), lh*.52, 0);                   // plaque de poussée
+    });
+  } else if (t === "porte_rap"){
+    const cb = Math.max(.3, d);
+    kBox(g, lw, lh - .4, d*.95, col, 0, (lh - .4)/2, 0);                       // rideau PVC
+    kBox(g, lw*.92, .45, d*.97, K_VITRE, 0, lh*.55, 0, mat("#cfe3f5", {transparent:true, opacity:.6}));   // bande vision
+    kBox(g, lw, .08, d*.99, K_NOIR, 0, .04, 0);                                 // barre palpeuse
+    kBox(g, w, .4, cb, "#7b8899", 0, h - .2, 0);                              // caisson d'enroulement
+    [-1, 1].forEach(k => kBox(g, jb*1.5, h - .4, Math.max(.16, d*1.3), "#4a5562", k*(w/2 - jb*.75), (h - .4)/2, 0));
+    kBox(g, .2, .3, .12, "#eceff1", w/2 + .2, 1.3, d/2 + .06);               // boîtier de commande
+    kCyl(g, .03, .02, "#d32f2f", w/2 + .2, 1.35, d/2 + .13, "z", 10);
+  } else if (t === "porte_iso"){
+    const ep = .1, zf = d/2 + ep/2 + .01;
+    kBox(g, lw*1.04, lh, ep, col, 0, lh/2, zf);                               // vantail isolé
+    [-1, 1].forEach(k => kBox(g, .03, lh, ep*1.05, K_NOIR, k*(lw*.52), lh/2, zf));   // joints
+    kInox(g, lw*2.1, .08, .1, -lw*.5, h + .05, zf);                          // rail et capot
+    kInox(g, .05, .5, .07, lw*.42, lh*.5, zf + ep/2 + .04);                 // poignée
+    kInox(g, lw*1.02, .2, .012, 0, .12, zf + ep/2 + .006, K_INOX_F);         // protection basse
+  } else if (t === "porte_sect"){
+    const n = 5, ph = lh/n;
+    for (let i = 0; i < n; i++){
+      kBox(g, lw, ph - .02, d*.95, i % 2 ? shade(col, .06) : col, 0, i*ph + ph/2, 0);
+      if (i === 3) for (let k = 0; k < 4; k++) kBox(g, lw*.16, ph*.45, d*.97, K_VITRE, -lw*.36 + k*lw*.24, i*ph + ph/2, 0, mat("#9cc7e4", {transparent:true, opacity:.75}));
+    }
+    kInox(g, .3, .04, d*.99, 0, .5, 0);
+  } else {
+    kBox(g, lw - .02, lh - .02, d*.95, col, 0, (lh - .02)/2 + .01, 0);
+    kInox(g, .04, .3, d*1.1, lw/2 - .12, lh*.5, 0);
+  }
+}
+/* Portails : poteaux, vantaux à barreaudage, rail et motorisation. */
+function kVantail(g, L, h, x, col){
+  const y0 = .1;
+  [y0 + .03, h - .03, y0 + (h - y0)*.15].forEach(y => kBox(g, L, .05, .05, col, x, y, 0));
+  const n = Math.max(2, Math.round(L/.13));
+  for (let i = 0; i <= n; i++) kBox(g, .025, h - y0, .025, col, x - L/2 + L*i/n, y0 + (h - y0)/2, 0);
+}
+function kPortail(g, w, d, h, col, o){
+  const t = o.type, ps = .16, lw = w - 2*ps, pc = "#2b333d";
+  [-1, 1].forEach(k => {
+    kBox(g, ps, h + .15, ps, pc, k*(w/2 - ps/2), (h + .15)/2, 0);
+    kBox(g, ps*1.2, .03, ps*1.2, pc, k*(w/2 - ps/2), h + .165, 0);
+    kBox(g, .05, .08, .04, K_NOIR, k*(w/2 - ps/2), .5, ps/2 + .02);          // cellule photo
+  });
+  if (t === "portail_battant" || t === "portillon"){
+    const nb = t === "portillon" ? 1 : 2, L = lw/nb - .02;
+    for (let i = 0; i < nb; i++) kVantail(g, L, h, -lw/2 + L/2 + .01 + i*(L + .02), col);
+    [-1, 1].forEach(k => [.3, h - .3].forEach(y => kBox(g, .06, .1, .06, K_NOIR, k*(lw/2), y, 0)));   // gonds
+    if (t === "portillon"){ kBox(g, .1, .22, .08, K_NOIR, lw/2 - .08, 1.05, .05); kBox(g, .12, .18, .06, "#eceff1", w/2 + .12, 1.35, .05); }
+  } else {
+    kVantail(g, lw, h, 0, col);
+    kBox(g, w*1.95, .03, .06, "#6b7280", -w*.47, .015, 0);                   // rail au sol (refoulement)
+    [-1, 1].forEach(k => kCyl(g, .07, .05, K_NOIR, k*lw*.35, .07, 0, "z", 14));   // galets
+    kBox(g, .32, .38, .26, "#cfd8dc", -w/2 + ps + .2, .19, d/2 + .22);       // motorisation
+    kSph(g, .07, .09, .07, "#ff9800", -w/2 + ps/2, h + .27, 0, mat("#ff9800", {transparent:true, opacity:.9}));   // feu clignotant
+    kCyl(g, .04, .06, pc, -w/2 + ps/2, h + .2, 0, "y", 10);
+  }
+}
+/* Clôture : poteaux, panneaux soudés (fils en un seul tracé), coupée au droit des portails encastrés. */
+function kCloture(g, w, d, h, col, o){
+  if (d > w){ const s = new THREE.Group(); s.rotation.y = Math.PI/2; g.add(s); g = s; const t = w; w = d; d = t; }
+  const gaps = (o && o.id ? state.objects : []).filter(p => p.host && p.host.id === o.id && isMenuiserie(p))
+    .map(p => [p.host.t - Math.max(p.w, p.d)/2, p.host.t + Math.max(p.w, p.d)/2]);
+  const libre = x => !gaps.some(gp => x > gp[0] + .01 && x < gp[1] - .01);
+  const pos = [];
+  const add = (x0, y0, x1, y1) => pos.push(x0, y0, 0, x1, y1, 0);
+  const segs = []; let a = -w/2;
+  gaps.slice().sort((p, q) => p[0] - q[0]).forEach(gp => { if (gp[0] > a) segs.push([a, Math.min(gp[0], w/2)]); a = Math.max(a, gp[1]); });
+  if (a < w/2) segs.push([a, w/2]);
+  segs.forEach(sg => {
+    const L = sg[1] - sg[0]; if (L < .05) return;
+    [.05, h*.35, h*.7, h - .03].forEach(y => add(sg[0], y, sg[1], y));
+    for (let x = sg[0]; x <= sg[1] + 1e-6; x += .2) add(x, .05, x, h - .03);
+    const n = Math.max(1, Math.round(L/2.5));
+    for (let i = 0; i <= n; i++){
+      const x = sg[0] + L*i/n;
+      if (libre(x) || i === 0 || i === n) kBox(g, .06, h + .08, .06, shade(col, -.25), x, (h + .08)/2, 0);
+    }
+  });
+  if (pos.length){
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color:new THREE.Color(col)})));
+  }
+}
+/* Douches : cabines côte à côte (≈ 1 m), receveurs, siphons, cloisons
+   stratifiées surélevées, pommeaux, mitigeurs, rideaux, banc en façade. */
+function kDouches(g, w, d, h, col){
+  const n = Math.max(1, Math.round(w/.95)), cw = w/n, cd = Math.min(d, 1.0), zb = -d/2 + cd/2;
+  kBox(g, w, .06, cd, "#e3eef5", 0, .03, zb);                               // receveurs
+  kBox(g, w, h, .06, "#d6e6ef", 0, h/2, -d/2 + .03);                        // mur carrelé
+  for (let y = .3; y < h; y += .3) kBox(g, w, .006, .005, "#b5c8d4", 0, y, -d/2 + .062);
+  for (let i = 0; i <= n; i++){                                              // cloisons
+    const x = -w/2 + cw*i;
+    kBox(g, .03, h - .4, cd - .04, col, x, .2 + (h - .4)/2, zb);
+    kCylI(g, .015, .2, x, .1, zb + cd*.35, "y", 8); kCylI(g, .015, .2, x, .1, zb - cd*.35, "y", 8);
+  }
+  for (let i = 0; i < n; i++){
+    const xc = -w/2 + cw*(i + .5), zw = -d/2 + .06;
+    kCyl(g, .045, .008, "#5c6a78", xc, .064, zb + cd*.08, "y", 14);         // siphon
+    kCylI(g, .012, h - .2 - 1.1, xc, 1.1 + (h - .2 - 1.1)/2, zw + .03, "y", 8);   // colonne
+    kCylI(g, .012, .2, xc, h - .2, zw + .13, "z", 8);
+    kCyl(g, .09, .025, K_INOX, xc, h - .22, zw + .23, "y", 20, kShiny(K_INOX)); // pommeau
+    kInox(g, .14, .08, .05, xc, 1.1, zw + .03);                             // mitigeur
+    kBox(g, .2, .02, .1, "#eceff1", xc + cw*.28, 1.25, zw + .05);           // tablette
+    kInox(g, cw*.94, .02, .02, xc, h - .25, -d/2 + cd);                     // tringle
+    kBox(g, cw*.42, h - .55, .015, "#b3d4e6", xc - cw*.24, (h - .25)/2 + .04, -d/2 + cd - .015, mat("#b3d4e6", {transparent:true, opacity:.8}));   // rideau ouvert
+  }
+  if (d - cd >= .3){                                                         // banc et patères
+    const zf = d/2 - .2;
+    kBox(g, w*.9, .05, .3, "#c9a96a", 0, .45, zf);
+    [-1, 1].forEach(k => kInox(g, .04, .43, .26, k*w*.42, .215, zf));
+  }
+}
+/* Point de rassemblement : aire peinte au sol et panneau vert sur poteau. */
+let kTexRass = null;
+function texRassemblement(){
+  if (kTexRass) return kTexRass;
+  const c = document.createElement("canvas"); c.width = 256; c.height = 320;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0a8f43"; g.fillRect(0, 0, 256, 320);
+  pictoRassemblement(g, 128, 128, 236);
+  g.fillStyle = "#ffffff"; g.font = "bold 26px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("POINT DE", 128, 266); g.fillText("RASSEMBLEMENT", 128, 296);
+  kTexRass = new THREE.CanvasTexture(c);
+  if (THREE.sRGBEncoding) kTexRass.encoding = THREE.sRGBEncoding;
+  return kTexRass;
+}
+function kRassemblement(g, w, d, h, col){
+  kBox(g, w, .012, d, "#0a8f43", 0, .006, 0, mat("#0a8f43", {transparent:true, opacity:.32, depthWrite:false}));
+  [-1, 1].forEach(k => { kBox(g, w, .015, .1, "#ffffff", 0, .008, k*(d/2 - .05)); kBox(g, .1, .015, d, "#ffffff", k*(w/2 - .05), .008, 0); });
+  const R = Math.min(w, d)*.38;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(R - .1, R, 48), mat("#ffffff", {side:THREE.DoubleSide}));
+  ring.rotation.x = -Math.PI/2; ring.position.y = .016; g.add(ring);
+  const hp = Math.max(2, h);
+  kCyl(g, .04, hp, "#9aa3ad", 0, hp/2, 0, "y", 10);                          // poteau
+  const pan = box(.64, .8, .03, "#0a8f43");
+  const face = new THREE.MeshLambertMaterial({map:texRassemblement()}), bord = mat("#0a8f43");
+  pan.material = [bord, bord, bord, bord, face, face];
+  pan.position.set(0, hp - .3, .04); g.add(pan);
 }
 
 /* =====================================================================
@@ -3752,7 +4252,10 @@ const MACHINE3D = {
   cuve_petrin: kCuvePetrin,
   adoucisseur: kAdoucisseur,
   cuve_sprinkler: kReserveIncendie,
-  poste_pesee: kPostePesee
+  poste_pesee: kPostePesee,
+  ria: kRIA,
+  extincteur: kExtincteur,
+  cloture: kCloture
 };
 const SHAPE3D = {
   cylinder: kCuve,
@@ -3770,7 +4273,12 @@ const SHAPE3D = {
   textile_duct: kAlong(kChaussette),
   line_layout: kLigne,
   line_module: kModule,
-  conveyor_curve: kCourbe
+  conveyor_curve: kCourbe,
+  sink: kEvier,
+  door: kPorte3D,
+  gate: kPortail,
+  shower: kDouches,
+  assembly: kRassemblement
 };
 
 function build3D(o){
@@ -3821,11 +4329,6 @@ function build3D(o){
       const f = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)),
                 new THREE.LineBasicMaterial({color:0x7b8899}));
       f.position.y = h/2; g.add(f); break;
-    }
-    case "door": {
-      const m = box(w, h, d, col); m.position.y = h/2; g.add(m);
-      const sill = box(w * 1.06, .04, d * 2.4, shade(col,-.3)); sill.position.y = .02; g.add(sill);
-      break;
     }
     case "cylinder": case "silo": {
       const r = Math.min(w,d)/2;
@@ -3892,22 +4395,6 @@ function build3D(o){
       const top = box(w, .05, d, "#8a939f"); top.position.y = .74; g.add(top);
       const scr = box(w*.5, h-.85, .05, "#28303c"); scr.position.set(0, .78 + (h-.85)/2, -d*.25); g.add(scr);
       const leg = box(w*.8, .7, d*.7, shade(col,.05)); leg.position.y = .35; g.add(leg);
-      break;
-    }
-    case "sink": {
-      const topH = .08, legH = h - topH;
-      const top = box(w, topH, d, shade(col, .1)); top.position.y = legH + topH/2; g.add(top);
-      const splash = box(w, .14, .04, shade(col, .05)); splash.position.set(0, legH + topH + .07, -d/2 + .02); g.add(splash);
-      const bW = w * .38, bD = d * .68;
-      const b1 = box(bW, .01, bD, shade(col, -.35)); b1.position.set(-w*.22, legH + topH + .006, 0); g.add(b1);
-      const b2 = box(bW, .01, bD, shade(col, -.35)); b2.position.set( w*.22, legH + topH + .006, 0); g.add(b2);
-      const tap = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .22, 10), mat("#ffffff"));
-      tap.position.set(0, legH + topH + .11, -d*.3); g.add(tap);
-      for (let i = 0; i < 4; i++){
-        const lg = box(.05, legH, .05, shade(col, -.2));
-        lg.position.set((i%2?1:-1)*(w/2-.06), legH/2, (i<2?1:-1)*(d/2-.06)); g.add(lg);
-      }
-      const shelf = box(w*.92, .03, d*.9, shade(col, -.05)); shelf.position.y = legH*.25; g.add(shelf);
       break;
     }
     case "charger": {
@@ -4417,15 +4904,6 @@ function build3D(o){
       cap.position.y = h*.9; g.add(cap);
       break;
     }
-    case "extinguisher": {
-      const corps = new THREE.Mesh(new THREE.CylinderGeometry(Math.min(w, d)*.42, Math.min(w, d)*.42, h*.78, 14), mat(col));
-      corps.position.y = h*.39; g.add(corps);
-      const tete = new THREE.Mesh(new THREE.CylinderGeometry(Math.min(w, d)*.16, Math.min(w, d)*.16, h*.14, 12), mat("#2b3036"));
-      tete.position.y = h*.85; g.add(tete);
-      const pan = box(Math.max(w, .3)*1.1, Math.max(w, .3)*1.1, .04, "#c62828");
-      pan.position.set(0, h + .35, -d*.4); g.add(pan);          // panneau de signalisation
-      break;
-    }
     /* Véhicules. Le volume est construit longueur suivant X ; si l'élément
        est plus long en Z, un groupe intermédiaire le pivote, ce qui laisse
        la rotation de l'objet libre pour le réconciliateur. */
@@ -4503,7 +4981,9 @@ function build3D(o){
   return g;
 }
 function geoKey(o){
-  return [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label].join("|");
+  const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label];
+  if (o.type === "cloture") state.objects.forEach(p => { if (p.host && p.host.id === o.id) k.push(p.id + "@" + fmt(p.host.t, 2) + "/" + fmt(Math.max(p.w, p.d), 2)); });
+  return k.join("|");
 }
 function makeLabel(text, color){
   const c = document.createElement("canvas"), g = c.getContext("2d");
