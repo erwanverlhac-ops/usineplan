@@ -276,6 +276,7 @@ body.readonly #vol input,body.readonly #vol select{opacity:.8;cursor:default}
       <button class="btn sm" data-tool="flux" title="Tracer un flux de circulation (F)">Flux</button>
       <button class="btn sm" data-tool="tuyau" title="Tracer un réseau de tuyauterie (T) — cliquez un équipement pour l'y raccorder">Tuyaux</button>
       <button class="btn sm" data-tool="mesure" title="Mesurer une distance (D) — plan 2D">Mesure</button>
+      <button class="btn sm" data-tool="barriere" title="Tracer une barrière extérieure avec des angles (B) — un clic par angle, Maj pour des angles de 45°">Barrière</button>
     </div>
 
     <div class="grp">
@@ -639,7 +640,9 @@ const CATALOG = [
   {id:"gerbeur", fam:"Projet B5 — utilités et site", cat:"equip", shape:"forklift", label:"Gerbeur électrique", w:2, d:0.9, h:2, color:"#f4b740", zone:"grise"},
   {id:"poste_garde", fam:"Projet B5 — utilités et site", cat:"structure", shape:"building", label:"Poste de garde", w:4, d:3, h:2.8, color:"#9aa7b4", zone:"ext", note:"Contrôle des entrées PL, registre des visiteurs."},
   {id:"pont_bascule", fam:"Projet B5 — utilités et site", cat:"equip", shape:"footprint", label:"Pont-bascule 18 m", w:18, d:3, h:0.1, color:"#7b8899", zone:"ext"},
-  {id:"cloture", fam:"Projet B5 — utilités et site", cat:"structure", shape:"wall", label:"Clôture de site", w:20, d:0.08, h:2, color:"#6b7a8c", zone:"ext"},
+  {id:"cloture", fam:"Projet B5 — utilités et site", cat:"structure", shape:"wall", label:"Clôture de site", w:20, d:0.08, h:2, color:"#6b7a8c", zone:"ext", note:"Panneaux grillagés soudés sur poteaux. Outil « Barrière » (touche B) pour la tracer avec des angles."},
+  {id:"cloture_bar", fam:"Projet B5 — utilités et site", cat:"structure", shape:"wall", label:"Clôture barreaudée", w:20, d:0.08, h:2, color:"#3d4a57", zone:"ext", note:"Barreaudage acier, plus dissuasif que le grillage (façade, entrée du site). Outil « Barrière » (touche B) pour la tracer avec des angles."},
+  {id:"barriere_secu", fam:"Projet B5 — utilités et site", cat:"structure", shape:"wall", label:"Barrière de sécurité piétonne", w:10, d:0.08, h:1.1, color:"#f4b740", zone:"ext", note:"Garde-corps tubulaire jaune séparant cheminement piéton et voirie, quais, aires de manœuvre. Outil « Barrière » (touche B) pour la tracer avec des angles."},
   {id:"portail", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portail coulissant motorisé", w:8, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Prévoir la zone de refoulement (longueur du vantail) le long de la clôture, libre de tout obstacle. Feu clignotant, cellules photoélectriques, ouverture manuelle de secours pour les pompiers."},
   {id:"portail_battant", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portail battant 2 vantaux", w:6, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Débattement des vantaux côté intérieur du site, hors voirie. Butées et verrous de sol en position ouverte."},
   {id:"portillon", fam:"Projet B5 — utilités et site", cat:"structure", shape:"gate", label:"Portillon piéton", w:1.2, d:0.2, h:2, color:"#4a5a66", zone:"ext", note:"Accès piéton séparé du portail véhicules, relié au cheminement piéton. Gâche électrique et interphone."},
@@ -736,6 +739,7 @@ const state = {
   navLock:false,        // plan verrouillé : navigation seule (zoom, pan, orbite)
   cam2:{x:37, z:21, zoom:14},
   pipes:[], pipeDraft:null, pipeType:"eau_f",
+  fenceDraft:null, fenceType:"cloture", fenceH:null, fenceR:0,
   cmd:null,             // commande de transformation en cours (déplacer, pivoter, échelle)
   nav:"standard",       // convention de navigation 3D : "standard" (par défaut) ou "fusion"
   airRate:10,           // renouvellements d'air par heure, pour le calcul indicatif de débit
@@ -1227,17 +1231,20 @@ function drawShape(g, def, o, W, H, thumb){
       g.stroke(); break;
     }
     case "wall": {
-      if (o.type === "cloture"){                         // clôture : poteaux et panneaux grillagés
+      if (o.type === "cloture" || o.type === "cloture_bar" || o.type === "barriere_secu"){   // clôtures : poteaux et panneaux
         const hz = W >= H, L = hz ? W : H, s = L / Math.max(o.w, o.d, .01);
         g.save(); if (!hz) g.rotate(Math.PI/2);
         const lx = -L/2, e = Math.max(1.4, Math.min(W, H));
         g.strokeStyle = col; g.lineWidth = e; g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx + L, 0); g.stroke();
-        if (s*.2 > 2.5){
-          g.strokeStyle = hexA(col, .55); g.lineWidth = .7; g.beginPath();
-          for (let i = 0; i < L; i += s*.2){ g.moveTo(lx + i, -e*1.4); g.lineTo(lx + i, e*1.4); }
+        const sec = o.type === "barriere_secu", espB = o.type === "cloture_bar" ? .13 : .2;
+        if (!sec && s*espB > 2.5){
+          g.strokeStyle = hexA(col, o.type === "cloture_bar" ? .8 : .55); g.lineWidth = .7; g.beginPath();
+          for (let i = 0; i < L; i += s*espB){ g.moveTo(lx + i, -e*1.4); g.lineTo(lx + i, e*1.4); }
           g.stroke();
         }
-        const pas = Math.max(6, s*2.5), pr = Math.max(1.6, Math.min(4, s*.08));
+        if (sec){ g.strokeStyle = "#2b333d"; g.lineWidth = Math.max(.8, e*.35); g.setLineDash([Math.max(3, s*.4), Math.max(3, s*.4)]);
+                  g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx + L, 0); g.stroke(); g.setLineDash([]); }
+        const pas = Math.max(6, s*(sec ? 1.5 : 2.5)), pr = Math.max(1.6, Math.min(4, s*.08));
         g.fillStyle = shade(col, -.35);
         for (let i = 0; i <= L + .01; i += pas) g.fillRect(lx + Math.min(i, L) - pr, -pr, pr*2, pr*2);
         g.restore(); break;
@@ -2319,6 +2326,7 @@ function draw2D(){
   ord.filter(o => o.cat !== "zones").forEach(drawObj2D);
   if (state.show.pipes){ state.pipes.forEach(p => drawPipe2D(p)); if (state.pipeDraft) drawPipe2D(state.pipeDraft, true); }
   if (state.show.flux){ state.flux.forEach(f => drawFlux2D(f)); if (state.fluxDraft) drawFlux2D(state.fluxDraft, true); }
+  if (state.fenceDraft) drawFenceDraft2D();
   if (state.show.issues) drawIssues2D();
   drawSelection2D();
   if (drag && drag.mode === "marquee") drawMarquee();
@@ -2365,7 +2373,7 @@ function drawObj2D(o){
       ctx.fillStyle = "#5a6676"; ctx.font = "10px system-ui,sans-serif";
       ctx.fillText(fmt(o.w,1) + " × " + fmt(o.d,1) + " m — " + fmt(o.w*o.d,0) + " m²", tl.x + 6, tl.y + 30);
     }
-  } else if (Math.max(W,H) > 26 && c.zoom > 5){
+  } else if (!o.arc && Math.max(W,H) > 26 && c.zoom > 5){
     ctx.font = "10px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#38424f";
     const t = o.label.length > 22 ? o.label.slice(0,21) + "…" : o.label;
     const off = Math.max(W,H)/2 + 8;
@@ -2666,29 +2674,10 @@ cv.addEventListener("pointerdown", e => {
     drag = {mode:"measure"};
     need2D = true; return;
   }
-  if (state.tool === "tuyau"){
-    el.innerHTML =
-      '<div class="row"><label>Réseau</label><div class="f"><select id="rtype">' +
-      RES_KEYS.map(k => '<option value="' + k + '"' + (k === (state.pipeType||"eau_f") ? " selected":"") + '>' + RESEAUX[k].label + '</option>').join("") +
-      '</select></div></div>' +
-      '<p class="help">Un clic par sommet du parcours. <b>Un clic sur un équipement raccorde l\'extrémité à cet équipement</b> : le tuyau suivra ensuite ses déplacements et ses rotations. Entrée ou double-clic pour valider.</p>' +
-      '<button class="btn sm" id="rend">Terminer le tracé</button> ' +
-      '<button class="btn sm" id="rcancel">Abandonner</button>';
-    $("#rtype").addEventListener("change", e => {
-      state.pipeType = e.target.value;
-      if (state.pipeDraft){
-        const d = RESEAUX[e.target.value];
-        state.pipeDraft.type = e.target.value; state.pipeDraft.dia = d.dia; state.pipeDraft.y = d.y;
-      }
-      need2D = true; need3D = true;
-    });
-    $("#rend").addEventListener("click", endPipeDraft);
-    $("#rcancel").addEventListener("click", cancelDraft);
-    return;
-  }
   if (state.cmd){ applyCmd(p); endCmd(true); return; }
   if (state.tool === "flux"){ addFluxPoint(p.x, p.z); return; }
   if (state.tool === "tuyau"){ addPipePoint(p.x, p.z); return; }
+  if (state.tool === "barriere"){ addFencePoint(p.x, p.z, e.shiftKey); return; }
 
   const h = pickHandle(p.x, p.z);
   if (h){
@@ -2724,13 +2713,14 @@ cv.addEventListener("pointermove", e => {
   hover = p;
   $("#coord").textContent = "x " + fmt(p.x) + " m   z " + fmt(p.z) + " m";
   if (state.cmd){ applyCmd(p); return; }
-  if (state.placing || state.fluxDraft || state.pipeDraft || state.measure) need2D = true;
+  if (state.placing || state.fluxDraft || state.pipeDraft || state.fenceDraft || state.measure) need2D = true;
+  if (state.fenceDraft) fenceShift = e.shiftKey;
 
   if (!drag){
     if (state.navLock){ cv.style.cursor = "grab"; return; }
     const h = pickHandle(p.x, p.z);
     cv.style.cursor = h ? (h.mode === "rotate" ? "grab" : "nwse-resize")
-                        : (state.placing || state.tool === "flux" || state.tool === "tuyau") ? "crosshair"
+                        : (state.placing || state.tool === "flux" || state.tool === "tuyau" || state.tool === "barriere") ? "crosshair"
                         : pick(p.x, p.z) ? "move" : "default";
     return;
   }
@@ -2834,7 +2824,7 @@ cv.addEventListener("wheel", e => {
 }, {passive:false});
 
 cv.addEventListener("contextmenu", e => e.preventDefault());
-cv.addEventListener("dblclick", () => { if (state.fluxDraft) endFluxDraft(); else if (state.pipeDraft) endPipeDraft(); });
+cv.addEventListener("dblclick", () => { if (state.fluxDraft) endFluxDraft(); else if (state.pipeDraft) endPipeDraft(); else if (state.fenceDraft) endFenceDraft(false); });
 
 function fit2D(){
   const stage = $("#stage");
@@ -3815,6 +3805,8 @@ function kPortail(g, w, d, h, col, o){
 }
 /* Clôture : poteaux, panneaux soudés (fils en un seul tracé), coupée au droit des portails encastrés. */
 function kCloture(g, w, d, h, col, o){
+  if (o && o.type === "cloture_bar") return kClotureBar(g, w, d, h, col, o);
+  if (o && o.type === "barriere_secu") return kBarriereSecu(g, w, d, h, col, o);
   if (d > w){ const s = new THREE.Group(); s.rotation.y = Math.PI/2; g.add(s); g = s; const t = w; w = d; d = t; }
   const gaps = (o && o.id ? state.objects : []).filter(p => p.host && p.host.id === o.id && isMenuiserie(p))
     .map(p => [p.host.t - Math.max(p.w, p.d)/2, p.host.t + Math.max(p.w, p.d)/2]);
@@ -3839,6 +3831,42 @@ function kCloture(g, w, d, h, col, o){
     geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color:new THREE.Color(col)})));
   }
+}
+/* Tronçons libres d'une paroi (hors baies des portails encastrés), en x local. */
+function kSegsLibres(w, o){
+  const gaps = (o && o.id ? state.objects : []).filter(p => p.host && p.host.id === o.id && isMenuiserie(p))
+    .map(p => [p.host.t - Math.max(p.w, p.d)/2, p.host.t + Math.max(p.w, p.d)/2]).sort((p, q) => p[0] - q[0]);
+  const segs = []; let a = -w/2;
+  gaps.forEach(gp => { if (gp[0] > a) segs.push([a, Math.min(gp[0], w/2)]); a = Math.max(a, gp[1]); });
+  if (a < w/2) segs.push([a, w/2]);
+  return segs.filter(sg => sg[1] - sg[0] > .05);
+}
+/* Clôture barreaudée : lisses haute et basse, barreaux tous les 13 cm, poteaux tous les 2,5 m. */
+function kClotureBar(g, w, d, h, col, o){
+  if (d > w){ const s = new THREE.Group(); s.rotation.y = Math.PI/2; g.add(s); g = s; w = d; }
+  kSegsLibres(w, o).forEach(sg => {
+    const L = sg[1] - sg[0], xm = (sg[0] + sg[1])/2;
+    [.12, h - .1].forEach(y => kBox(g, L, .05, .04, col, xm, y, 0));
+    const nb = Math.max(1, Math.round(L/.13));
+    for (let i = 0; i <= nb; i++) kBox(g, .022, h - .05, .022, col, sg[0] + L*i/nb, (h - .05)/2 + .02, 0);
+    const np = Math.max(1, Math.round(L/2.5));
+    for (let i = 0; i <= np; i++) kBox(g, .08, h + .1, .08, shade(col, -.25), sg[0] + L*i/np, (h + .1)/2, 0);
+  });
+}
+/* Barrière de sécurité piétonne : poteaux et deux lisses tubulaires, plinthe. */
+function kBarriereSecu(g, w, d, h, col, o){
+  if (d > w){ const s = new THREE.Group(); s.rotation.y = Math.PI/2; g.add(s); g = s; w = d; }
+  kSegsLibres(w, o).forEach(sg => {
+    const L = sg[1] - sg[0], xm = (sg[0] + sg[1])/2;
+    [h - .03, h*.5].forEach(y => kCyl(g, .025, L, col, xm, y, 0, "x", 10));
+    kBox(g, L, .15, .02, "#2b333d", xm, .1, 0);
+    const np = Math.max(1, Math.round(L/1.5));
+    for (let i = 0; i <= np; i++){
+      const x = sg[0] + L*i/np;
+      kCyl(g, .03, h, col, x, h/2, 0, "y", 10);
+      kBox(g, .14, .015, .14, "#5b6673", x, .008, 0);
+    }
+  });
 }
 /* Douches : cabines côte à côte (≈ 1 m), receveurs, siphons, cloisons
    stratifiées surélevées, pommeaux, mitigeurs, rideaux, banc en façade. */
@@ -4255,7 +4283,9 @@ const MACHINE3D = {
   poste_pesee: kPostePesee,
   ria: kRIA,
   extincteur: kExtincteur,
-  cloture: kCloture
+  cloture: kCloture,
+  cloture_bar: kCloture,
+  barriere_secu: kCloture
 };
 const SHAPE3D = {
   cylinder: kCuve,
@@ -4973,16 +5003,18 @@ function build3D(o){
       }
     }
   }
-  const lab = makeLabel(o.label, def.shape === "zone" || def.shape === "parking" ? zc : "#1d2733");
-  lab.position.y = (def.shape === "zone" || def.shape === "parking" ? Math.min(h, 3.2) : h) + .55;
-  lab.name = "__label"; g.add(lab);
+  if (!o.arc){
+    const lab = makeLabel(o.label, def.shape === "zone" || def.shape === "parking" ? zc : "#1d2733");
+    lab.position.y = (def.shape === "zone" || def.shape === "parking" ? Math.min(h, 3.2) : h) + .55;
+    lab.name = "__label"; g.add(lab);
+  }
 
   g.userData.geoKey = geoKey(o);
   return g;
 }
 function geoKey(o){
   const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label];
-  if (o.type === "cloture") state.objects.forEach(p => { if (p.host && p.host.id === o.id) k.push(p.id + "@" + fmt(p.host.t, 2) + "/" + fmt(Math.max(p.w, p.d), 2)); });
+  if (o.type === "cloture" || o.type === "cloture_bar" || o.type === "barriere_secu") state.objects.forEach(p => { if (p.host && p.host.id === o.id) k.push(p.id + "@" + fmt(p.host.t, 2) + "/" + fmt(Math.max(p.w, p.d), 2)); });
   return k.join("|");
 }
 function makeLabel(text, color){
@@ -5251,6 +5283,10 @@ function bind3D(){
     if (state.cmd){ if (g) applyCmd(g); endCmd(true); e.stopPropagation(); return; }
     if (state.tool === "tuyau"){
       if (g) addPipePoint(g.x, g.z);
+      e.stopPropagation(); return;
+    }
+    if (state.tool === "barriere"){
+      if (g) addFencePoint(g.x, g.z, e.shiftKey);
       e.stopPropagation(); return;
     }
     const t = pick3(e);
@@ -5849,8 +5885,147 @@ function endFluxDraft(){
   }
   hideHint(); refreshAll();
 }
+
+/* ---- Outil « Barrière » : clôture tracée point par point, avec angles ---- */
+const FENCE_IDS = ["cloture", "cloture_bar", "barriere_secu"];
+let fenceShift = false;
+/* Point suivant : calé sur la grille, ou bloqué à 45° par rapport au sommet précédent (Maj). */
+function fenceNext(x, z, shift){
+  const dr = state.fenceDraft, last = dr && dr.points[dr.points.length - 1];
+  if (!last || !shift) return {x:snapV(x), z:snapV(z)};
+  const dx = x - last.x, dz = z - last.z, L = Math.hypot(dx, dz);
+  const a = Math.round(Math.atan2(dz, dx) / (Math.PI/4)) * Math.PI/4;
+  const Ls = state.site.snap ? Math.max(gridStep(), Math.round(L / gridStep()) * gridStep()) : L;
+  return {x: Math.round((last.x + Math.cos(a)*Ls)*1000)/1000, z: Math.round((last.z + Math.sin(a)*Ls)*1000)/1000};
+}
+/* Arrondit chaque sommet d'une polyligne par un arc de rayon R (congé tangent),
+   discrétisé en cordes d'environ 1 m. closed : la polyligne est un contour. */
+function filletPts(pts, R, closed){
+  const n = pts.length;
+  if (!(R > 0) || n < 3 && !closed || n < 2) return pts.slice();
+  const out = [], vtx = [];
+  for (let i = 0; i < n; i++){
+    const isEnd = !closed && (i === 0 || i === n - 1);
+    const P = pts[i];
+    if (isEnd){ vtx.push([P]); continue; }
+    const A = pts[(i - 1 + n) % n], B = pts[(i + 1) % n];
+    const l1 = Math.hypot(P.x - A.x, P.z - A.z), l2 = Math.hypot(B.x - P.x, B.z - P.z);
+    if (l1 < 1e-6 || l2 < 1e-6){ vtx.push([P]); continue; }
+    const u1 = {x:(P.x - A.x)/l1, z:(P.z - A.z)/l1}, u2 = {x:(B.x - P.x)/l2, z:(B.z - P.z)/l2};
+    const cr = u1.x*u2.z - u1.z*u2.x, dt = u1.x*u2.x + u1.z*u2.z;
+    const phi = Math.atan2(Math.abs(cr), dt);                       // déviation au sommet
+    if (phi < .01 || phi > Math.PI - .01){ vtx.push([P]); continue; }
+    const tmax = Math.min(l1 * (!closed && i - 1 === 0 ? .999 : .5), l2 * (!closed && i + 1 === n - 1 ? .999 : .5));
+    let t = R * Math.tan(phi/2), r = R;
+    if (t > tmax){ t = tmax; r = t / Math.tan(phi/2); }
+    const T1 = {x:P.x - u1.x*t, z:P.z - u1.z*t}, sg = cr > 0 ? 1 : -1;
+    const C = {x:T1.x - sg*u1.z*r, z:T1.z + sg*u1.x*r};
+    const a0 = Math.atan2(T1.z - C.z, T1.x - C.x), k = Math.max(2, Math.ceil(r*phi / 1.0)), arc = [];
+    for (let j = 0; j <= k; j++){
+      const a = a0 + sg*phi*j/k;
+      arc.push({x:Math.round((C.x + Math.cos(a)*r)*1000)/1000, z:Math.round((C.z + Math.sin(a)*r)*1000)/1000, arc:j > 0});
+    }
+    vtx.push(arc);
+  }
+  vtx.forEach(v => v.forEach(q => out.push(q)));
+  if (closed) out.push({x:out[0].x, z:out[0].z, arc:out[0].arc === undefined ? false : false});
+  return out;
+}
+function fenceHint(){
+  const dr = state.fenceDraft, def = BY_ID[state.fenceType] || BY_ID.cloture;
+  let L = 0; if (dr) for (let i = 1; i < dr.points.length; i++) L += Math.hypot(dr.points[i].x - dr.points[i-1].x, dr.points[i].z - dr.points[i-1].z);
+  showHint("« " + def.label + " » : " + (dr ? dr.points.length : 0) + " point(s), " + fmt(L, 1) +
+           " m" + (state.fenceR > 0 ? ", angles arrondis R " + fmt(state.fenceR, 1) + " m" : "") +
+           ". Clic à chaque angle, Maj = 45°, clic sur le 1er point pour fermer. Entrée ou double-clic pour valider, Échap pour abandonner.");
+}
+function addFencePoint(x, z, shift){
+  if (!state.fenceDraft) state.fenceDraft = {points:[]};
+  const dr = state.fenceDraft, q = fenceNext(x, z, shift), p0 = dr.points[0];
+  const tol = Math.max(.3, 10 / state.cam2.zoom);
+  if (dr.points.length >= 3 && Math.hypot(q.x - p0.x, q.z - p0.z) < tol){ endFenceDraft(true); return; }
+  const last = dr.points[dr.points.length - 1];
+  if (!last || Math.hypot(q.x - last.x, q.z - last.z) > .05) dr.points.push(q);
+  fenceHint(); need2D = true; need3D = true;
+}
+/* Un objet clôture par tronçon : les angles sont des poteaux d'angle, et chaque
+   tronçon reste une paroi où les portails s'encastrent. */
+function endFenceDraft(close){
+  const dr = state.fenceDraft;
+  state.fenceDraft = null;
+  if (!dr || dr.points.length < 2){ hideHint(); refreshAll(); return; }
+  let pts = dr.points.slice();
+  const fermer = close && pts.length >= 3;
+  if (fermer){
+    const a = pts[0], b = pts[pts.length - 1];
+    if (Math.hypot(a.x - b.x, a.z - b.z) <= .05) pts.pop();
+  }
+  if (state.fenceR > 0) pts = filletPts(pts, state.fenceR, fermer);
+  else if (fermer) pts.push({x:pts[0].x, z:pts[0].z});
+  const def = BY_ID[state.fenceType] || BY_ID.cloture, h = state.fenceH || def.h, gid = uid(), ids = [];
+  commit();
+  let L = 0;
+  for (let i = 1; i < pts.length; i++){
+    const a = pts[i-1], b = pts[i], len = Math.hypot(b.x - a.x, b.z - a.z);
+    if (len < .05) continue;
+    let rot = Math.atan2(b.z - a.z, b.x - a.x) * 180 / Math.PI;
+    rot = Math.round((((rot % 360) + 360) % 360) * 100) / 100;
+    const o = {id:uid(), type:def.id, cat:def.cat, label:def.label, zone:def.zone || "ext",
+               x:Math.round((a.x + b.x)/2*1000)/1000, z:Math.round((a.z + b.z)/2*1000)/1000, y:0,
+               w:Math.round(len*1000)/1000, d:def.d, h:h, rot:rot, locked:false, note:def.note || "", fence:gid};
+    if (b.arc) o.arc = true;                               // tronçon de courbe : pas d'étiquette propre
+    if (def.color) o.color = def.color;
+    state.objects.push(o); ids.push(o.id); L += len;
+  }
+  state.selection = ids;
+  toast(def.label + " : " + ids.length + " tronçon(s), " + fmt(L, 1) + " m" + (close ? ", contour fermé" : ""));
+  hideHint(); refreshAll();
+}
+function drawFenceDraft2D(){
+  const dr = state.fenceDraft; if (!dr || !dr.points.length) return;
+  const def = BY_ID[state.fenceType] || BY_ID.cloture, col = def.color || "#6b7a8c";
+  const brut = dr.points.slice();
+  if (hover) brut.push(fenceNext(hover.x, hover.z, fenceShift));
+  const pts = state.fenceR > 0 ? filletPts(brut, state.fenceR, false) : brut;
+  const sp = pts.map(q => w2s(q.x, q.z));
+  if (state.fenceR > 0 && brut.length > 2){                // sommets saisis, en fantôme
+    const sb = brut.map(q => w2s(q.x, q.z));
+    ctx.save(); ctx.strokeStyle = "rgba(90,102,118,.45)"; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+    ctx.beginPath(); sb.forEach((q,i) => i ? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y)); ctx.stroke(); ctx.restore();
+  }
+  ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 6;
+  ctx.beginPath(); sp.forEach((q,i) => i ? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y)); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.setLineDash([9, 6]);
+  ctx.beginPath(); sp.forEach((q,i) => i ? ctx.lineTo(q.x,q.y) : ctx.moveTo(q.x,q.y)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (let i = 1; i < pts.length; i++){                    // longueur de chaque tronçon droit
+    if (pts[i].arc) continue;
+    const L = Math.hypot(pts[i].x - pts[i-1].x, pts[i].z - pts[i-1].z); if (L < .05) continue;
+    const mx = (sp[i].x + sp[i-1].x)/2, my = (sp[i].y + sp[i-1].y)/2, t = fmt(L, 2) + " m";
+    const tw = ctx.measureText(t).width + 8;
+    ctx.fillStyle = "rgba(20,26,33,.85)"; ctx.fillRect(mx - tw/2, my - 9, tw, 18);
+    ctx.fillStyle = "#fff"; ctx.fillText(t, mx, my);
+  }
+  for (let i = 1; i < pts.length - 1 && !(state.fenceR > 0); i++){   // angle intérieur à chaque sommet (angles vifs)
+    const a1 = Math.atan2(pts[i-1].z - pts[i].z, pts[i-1].x - pts[i].x), a2 = Math.atan2(pts[i+1].z - pts[i].z, pts[i+1].x - pts[i].x);
+    let d = Math.abs(a1 - a2) * 180 / Math.PI; if (d > 180) d = 360 - d;
+    if (Math.abs(d - 180) < .5) continue;
+    const t = Math.round(d) + "°", tw = ctx.measureText(t).width + 8;
+    ctx.fillStyle = "rgba(11,126,168,.9)"; ctx.fillRect(sp[i].x + 8, sp[i].y - 22, tw, 16);
+    ctx.fillStyle = "#fff"; ctx.fillText(t, sp[i].x + 8 + tw/2, sp[i].y - 14);
+  }
+  sp.forEach((q, i) => {                                   // sommets
+    if (pts[i].arc) return;
+    const first = i === 0 && dr.points.length >= 3;
+    ctx.fillStyle = first ? "#0a8f43" : "#fff"; ctx.strokeStyle = first ? "#fff" : col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(q.x, q.y, first ? 6 : 4.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+  });
+  ctx.restore();
+}
+
 function cancelDraft(){
-  state.fluxDraft = null; state.pipeDraft = null; state.measure = null;
+  state.fluxDraft = null; state.pipeDraft = null; state.fenceDraft = null; state.measure = null;
   if (state.placing) startPlacing(state.placing); else hideHint();
   need2D = true; need3D = true;
 }
@@ -5862,6 +6037,8 @@ function setTool(t, silent){
   $$("#tools .btn").forEach(b => b.classList.toggle("on", b.dataset.tool === t));
   if (t !== "flux" && state.fluxDraft) endFluxDraft();
   if (t !== "tuyau" && state.pipeDraft) endPipeDraft();
+  if (t !== "barriere" && state.fenceDraft) endFenceDraft(false);
+  if (t === "barriere" && !silent) fenceHint();
   if (t !== "mesure") state.measure = null;
   if (t === "flux" && !silent){
     const def = FLUX[state.fluxType || "entrant"] || FLUX.entrant;
@@ -5905,7 +6082,7 @@ function renderViewTag(){
 
 let propsKey = "", editCommitted = false;
 function refreshProps(force){
-  const key = state.tool + "|" + state.selection.join(",") + "|" + (state.fluxDraft ? "d" : "");
+  const key = state.tool + "|" + state.selection.join(",") + "|" + (state.fluxDraft ? "d" : "") + "|" + state.fenceType;
   if (!force && key === propsKey){ syncPropValues(); return; }
   propsKey = key; buildProps();
 }
@@ -5941,6 +6118,54 @@ function buildProps(){
     });
     $("#fend").addEventListener("click", endFluxDraft);
     $("#fcancel").addEventListener("click", cancelDraft);
+    return;
+  }
+  if (state.tool === "tuyau"){
+    el.innerHTML =
+      '<div class="row"><label>Réseau</label><div class="f"><select id="rtype">' +
+      RES_KEYS.map(k => '<option value="' + k + '"' + (k === (state.pipeType||"eau_f") ? " selected":"") + '>' + RESEAUX[k].label + '</option>').join("") +
+      '</select></div></div>' +
+      '<p class="help">Un clic par sommet du parcours. <b>Un clic sur un équipement raccorde l\'extrémité à cet équipement</b> : le tuyau suivra ensuite ses déplacements et ses rotations. Entrée ou double-clic pour valider.</p>' +
+      '<button class="btn sm" id="rend">Terminer le tracé</button> ' +
+      '<button class="btn sm" id="rcancel">Abandonner</button>';
+    $("#rtype").addEventListener("change", e => {
+      state.pipeType = e.target.value;
+      if (state.pipeDraft){
+        const d = RESEAUX[e.target.value];
+        state.pipeDraft.type = e.target.value; state.pipeDraft.dia = d.dia; state.pipeDraft.y = d.y;
+      }
+      need2D = true; need3D = true;
+    });
+    $("#rend").addEventListener("click", endPipeDraft);
+    $("#rcancel").addEventListener("click", cancelDraft);
+    return;
+  }
+  if (state.tool === "barriere"){
+    const dft = BY_ID[state.fenceType] || BY_ID.cloture;
+    el.innerHTML =
+      '<div class="row"><label>Type</label><div class="f"><select id="btype">' +
+      FENCE_IDS.map(k => '<option value="' + k + '"' + (k === state.fenceType ? " selected":"") + '>' + BY_ID[k].label + '</option>').join("") +
+      '</select></div></div>' +
+      '<div class="row"><label>Hauteur</label><div class="f"><span class="unit" data-u="m"><input type="number" id="bh" step="0.1" min="0.5" value="' + (state.fenceH || dft.h) + '"></span></div></div>' +
+      '<div class="row"><label>Rayon d\'arrondi</label><div class="f"><span class="unit" data-u="m"><input type="number" id="br" step="0.5" min="0" value="' + (state.fenceR || 0) + '"></span></div></div>' +
+      '<div class="row"><label></label><div class="f" style="display:flex;gap:4px;flex-wrap:wrap">' +
+      [0, 2, 5, 10, 20].map(r => '<button class="btn sm' + ((state.fenceR || 0) === r ? ' on' : '') + '" data-br="' + r + '">' + (r ? r + ' m' : 'Angles vifs') + '</button>').join("") +
+      '</div></div>' +
+      '<p class="help">Un clic à chaque angle de la barrière. <b>Maj</b> : angles bloqués tous les 45°. ' +
+      'Cliquer sur le premier point ferme le contour. Entrée ou double-clic pour valider, Échap pour abandonner.<br><br>' +
+      '<b>Rayon d\'arrondi</b> : chaque angle devient une courbe de ce rayon (0 = angles vifs). Le rayon se réduit tout seul si un tronçon est trop court. ' +
+      'Un carré fermé avec un rayon égal à la moitié du côté donne un cercle.<br><br>' +
+      'Chaque tronçon devient une clôture : les portails et portillons s\'y encastrent.</p>' +
+      '<button class="btn sm" id="bend">Terminer le tracé</button> ' +
+      '<button class="btn sm" id="bclose">Fermer le contour</button> ' +
+      '<button class="btn sm" id="bcancel">Abandonner</button>';
+    $("#btype").addEventListener("change", e => { state.fenceType = e.target.value; state.fenceH = null; refreshProps(true); need2D = true; });
+    $("#bh").addEventListener("change", e => { state.fenceH = Math.max(.5, +e.target.value || dft.h); });
+    $("#br").addEventListener("change", e => { state.fenceR = Math.max(0, +e.target.value || 0); fenceHint(); need2D = true; refreshProps(true); });
+    $$("[data-br]").forEach(b => b.addEventListener("click", () => { state.fenceR = +b.dataset.br; fenceHint(); need2D = true; refreshProps(true); }));
+    $("#bend").addEventListener("click", () => endFenceDraft(false));
+    $("#bclose").addEventListener("click", () => endFenceDraft(true));
+    $("#bcancel").addEventListener("click", cancelDraft);
     return;
   }
   if (!state.selection.length){
@@ -6448,7 +6673,7 @@ function refreshStatus(){
   $("#lockinfo").textContent = state.navLock ? "Plan verrouillé" : "";
   /* Filet de sécurité : aucun mode actif, donc aucune raison d'afficher
      un bandeau d'aide. Évite qu'une bulle reste collée après une action. */
-  if (!state.placing && !state.fluxDraft && !state.pipeDraft && !state.measure &&
+  if (!state.placing && !state.fluxDraft && !state.pipeDraft && !state.fenceDraft && !state.measure &&
       !state.cmd && state.tool === "select") hideHint();
   const gi = $("#gridinfo");
   if (gi) gi.textContent = state.site.snap ? "magnétisme " + fmt(gridStep(), 2) + " m" : "magnétisme désactivé";
@@ -6931,9 +7156,10 @@ function bindUI(){
       case "Delete": case "Backspace": e.preventDefault(); deleteSelection(); break;
       case "Escape":
         $$(".menu").forEach(x => x.classList.remove("open"));
-        if (state.fluxDraft || state.pipeDraft || state.placing || state.measure) cancelDraft();
+        if (state.fluxDraft || state.pipeDraft || state.fenceDraft || state.placing || state.measure) cancelDraft();
                      else { state.selection = []; refreshProps(true); refreshStatus(); need2D = true; need3D = true; } break;
-      case "Enter": if (state.fluxDraft) endFluxDraft(); else if (state.pipeDraft) endPipeDraft(); break;
+      case "Enter": if (state.fluxDraft) endFluxDraft(); else if (state.pipeDraft) endPipeDraft(); else if (state.fenceDraft) endFenceDraft(false); break;
+      case "b": case "B": setTool("barriere"); break;
       case "r": startCmd("rotate"); break;
       case "R": rotateSel(e.shiftKey ? -90 : 90); break;   // Maj+R : quart de tour direct
       case "v": case "V": setTool("select"); break;
