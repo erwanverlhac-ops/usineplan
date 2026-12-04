@@ -659,11 +659,12 @@ const CATALOG = [
   {id:"petrin_200", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"spiral_mixer", label:"Pétrin spirale Escher MR 200 (200 kg)", w:2.04, d:1.09, h:1.5, color:"#b6c2cf", zone:"propre", note:"Fiche prof : 2 035 × 1 090 × 1 500 mm (2 075 mm tête levée), cuve amovible 310 L, 200 kg de pâte, 14,7 kW, 1 400 kg."},
   {id:"ligne_boul", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"conveyor", label:"Ligne boulangerie automatisée", w:9.1, d:1.0, h:1.6, color:"#8fa0b3", zone:"propre", note:"Plan prof : 9,1 × 1,0 m. 2 400 p/h (4 800 en petites pièces), 6,15 kW."},
   {id:"ligne_croissant", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"folder", label:"Ligne croissant", w:2.3, d:4.4, h:1.6, color:"#aab6c4", zone:"propre", note:"Plan prof : 4,4 m de long, tapis 1,1 m, 2,3 m hors tout. 3 000 à 4 500 p/h."},
+  {id:"ligne_condi", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"footprint", label:"Ligne de conditionnement 6 cartons/min (emprise)", w:11.66, d:7.73, h:0.05, color:"#9b6ef3", zone:"expe", note:"Plan prof : 11,66 × 7,73 m, 4 opérateurs. Convoyeurs, détecteur de métaux, table tournante, emballage cartons, scotcheuse."},
+  {id:"ligne_condi_det", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"line_layout", label:"Ligne de conditionnement 6 cartons/min (détaillée)", w:11.66, d:7.73, h:2.0, color:"#aab6c4", zone:"expe", note:"Plan prof : 11,66 × 7,73 m. Alimentation par tapis à lattes (2 tronçons) depuis une palette, ensacheuse flowpack, détecteur de métaux avec éjection, tapis de mise en cartons avec plan de travail et 4 opérateurs, demi-tour à 180°, tapis de retour des cartons pleins, transfert à 90° vers le poste d'emballage cartons (fermeture, scotchage), table à rouleaux de sortie. 6 opérateurs au total, 6 cartons/min."},
   {id:"ligne_vien", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"conveyor", label:"Ligne viennoiserie (Polyline)", w:8.1, d:1.2, h:1.5, color:"#8fa0b3", zone:"propre", note:"Plan prof : 8,1 × 1,2 m, tapis de 0,6 m. 2 000 à 8 000 p/h, 1,5 kW."},
   {id:"laminoir_vien", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"sheeter", label:"Laminoir viennoiserie", w:3.7, d:1.3, h:1.3, color:"#b6c2cf", zone:"propre", note:"Plan prof : 3,7 × 1,3 m, tapis de 0,6 m. 2 kW."},
   {id:"mlc", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"sheeter", label:"Ligne de laminage MLC", w:3.1, d:8.3, h:1.8, color:"#b6c2cf", zone:"propre", note:"Plan prof : 8,3 m de long, 3,1 m en pied (2,6 m en tête), tapis de 0,8 m. Beurrage, tourage et détaillage des pâtons. 4 kW."},
   {id:"cuiseur_prof", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"box", label:"Mélangeur-cuiseur", w:2.2, d:1.4, h:1.7, color:"#b6c2cf", zone:"propre", note:"Plan prof : 2,2 × 1,4 m (corps 1,7 m). Crème pâtissière et compotes."},
-  {id:"ligne_condi", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"footprint", label:"Ligne de conditionnement 6 cartons/min (emprise)", w:11.66, d:7.73, h:0.05, color:"#9b6ef3", zone:"expe", note:"Plan prof : 11,66 × 7,73 m, 4 opérateurs. Convoyeurs, détecteur de métaux, table tournante, emballage cartons, scotcheuse."},
   {id:"table_tournante", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"cylinder", label:"Table tournante", w:1.5, d:1.5, h:0.9, color:"#c3ccd6", zone:"expe", note:"Accumulation en bout de ligne de conditionnement. 2 kW."},
   {id:"vide_sac", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"hopper", label:"Vide-sac avec tamis", w:1.2, d:0.9, h:1.7, color:"#c3ccd6", zone:"propre", note:"Tamisage de sécurité avant pétrissage, 0,5 kW. Captation des poussières (ATEX)."},
   {id:"doseur_mixeur", fam:"Projet B5 — lignes (cotes données prof)", cat:"equip", shape:"box", label:"Doseur-mixeur d'eau", w:0.6, d:0.5, h:1.6, color:"#7fdbe8", zone:"propre", note:"0,5 kW."},
@@ -1047,6 +1048,33 @@ function drawOrder(){
 }
 
 /* ---- Plan 2D des lignes modulaires (v16) ---- */
+/* Cartons en file sur un module 2D (ouverts, pleins ou fermés). */
+function k2dCartons(g, x, y, W, H, c){
+  if (!c || !c.n) return;
+  const cl = W/c.n*.8, cw = H*.6;
+  for (let i = 0; i < c.n; i++){
+    const cx = x + W*(i + .5)/c.n;
+    g.fillStyle = "#c8a06a"; g.fillRect(cx - cl/2, -cw/2, cl, cw);
+    g.strokeStyle = "#8a6a3a"; g.lineWidth = .8; g.strokeRect(cx - cl/2, -cw/2, cl, cw);
+    if (c.etat === "plein"){ g.fillStyle = "#f5c063"; g.fillRect(cx - cl*.42, -cw*.38, cl*.84, cw*.76); }
+    else if (c.etat === "ouvert"){ g.fillStyle = "#a07c48"; g.fillRect(cx - cl*.42, -cw*.38, cl*.84, cw*.76); }
+    else { g.fillStyle = "rgba(236,226,200,.9)"; g.fillRect(cx - cl/2, -cw*.08, cl, cw*.16); }
+  }
+}
+/* Opérateur vu de dessus (épaules, tête, bras vers le poste), face en degrés (0 = +x, 90 = +z). */
+function pictoOperateur(g, cx, cy, S, face){
+  g.save(); g.translate(cx, cy); g.rotate((face - 90)*Math.PI/180);
+  const r = S/2;
+  g.strokeStyle = "#56657a"; g.lineWidth = Math.max(.8, S*.04); g.fillStyle = "#f5f7f9";
+  g.beginPath(); g.ellipse(0, -r*.1, r*.95, r*.45, 0, 0, 6.2832); g.fill(); g.stroke();   // épaules
+  g.lineCap = "round"; g.lineWidth = Math.max(1.4, S*.12); g.strokeStyle = "#cfd8dc";
+  g.beginPath(); [-1, 1].forEach(k => { g.moveTo(k*r*.78, -r*.05); g.lineTo(k*r*.5, r*.85); }); g.stroke();   // bras
+  g.lineWidth = Math.max(.6, S*.03); g.strokeStyle = "#56657a";
+  g.beginPath(); [-1, 1].forEach(k => { g.moveTo(k*r*.78, -r*.05); g.lineTo(k*r*.5, r*.85); }); g.stroke();
+  g.lineCap = "butt";
+  g.fillStyle = "#ffffff"; g.beginPath(); g.arc(0, -r*.12, r*.38, 0, 6.2832); g.fill(); g.stroke();   // charlotte
+  g.restore();
+}
 function k2dCurve(g, x, y, W, H, corner, sweep, B, col){   // secteur d'anneau, mêmes conventions qu'en 3D
   const R = Math.min(W, H), bw = B || Math.max(2, R*.45), ri = Math.max(.5, R - bw);
   const cx = corner[1] === "l" ? x : x + W, cy = corner[0] === "t" ? y : y + H;
@@ -1064,7 +1092,7 @@ function k2dCurve(g, x, y, W, H, corner, sweep, B, col){   // secteur d'anneau, 
 }
 function k2dMod(g, kind, x, y, W, H, col, opt){
   opt = opt || {};
-  const vert = H > W*1.15 && ["petrissage", "spiral_box", "spiral_open", "scarif"].indexOf(kind) < 0;
+  const vert = H > W*1.15 && ["petrissage", "spiral_box", "spiral_open", "scarif", "op", "encart", "palette", "moteur", "pupitre", "detecteur"].indexOf(kind) < 0;
   g.save(); g.translate(x + W/2, y + H/2);
   if (vert){ g.rotate(Math.PI/2); const t = W; W = H; H = t; }
   x = -W/2; y = -H/2;
@@ -1076,13 +1104,113 @@ function k2dMod(g, kind, x, y, W, H, col, opt){
     g.strokeStyle = "rgba(86,101,122,.6)"; g.lineWidth = .7; g.strokeRect(x, -bw/2, W, bw);
   };
   switch (kind){
+    case "slat": {                                     // tapis à lattes
+      g.fillStyle = "#e3e8ee"; g.fillRect(x, y, W, H);
+      g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      g.strokeStyle = "rgba(86,101,122,.7)"; g.lineWidth = .6; g.beginPath();
+      const st = Math.max(1.6, W/50);
+      for (let i = x + st; i < x + W; i += st){ g.moveTo(i, y + 1); g.lineTo(i, y + H - 1); }
+      g.stroke();
+      const ns = opt.sections || 1; g.fillStyle = trait;
+      for (let k = 1; k < ns; k++) g.fillRect(x + W*k/ns - 1.5, y - 1, 3, H + 2);
+      break;
+    }
+    case "flowpack": {                                 // ensacheuse flowpack
+      cadre("#eef1f4");
+      const ch = H*.4;                                                        // convoyeur à taquets
+      g.fillStyle = "#dfe4ea"; g.fillRect(x, -ch/2, W*.42, ch);
+      g.strokeStyle = trait; g.lineWidth = .7; g.beginPath();
+      for (let i = 1; i < 12; i++){ g.moveTo(x + W*.42*i/12, -ch/2); g.lineTo(x + W*.42*i/12, ch/2); }
+      g.stroke();
+      g.fillStyle = "#b6c2cf"; g.fillRect(x + W*.42, y + H*.12, W*.3, H*.6);   // tête de formage
+      g.strokeStyle = trait; g.strokeRect(x + W*.42, y + H*.12, W*.3, H*.6);
+      g.fillStyle = "#cfd8dc"; g.fillRect(x + W*.72, y + H*.15, W*.2, H*.7);       // mâchoires
+      g.strokeRect(x + W*.72, y + H*.15, W*.2, H*.7);
+      g.beginPath(); [.78, .86].forEach(t => { g.moveTo(x + W*t, y + H*.2); g.lineTo(x + W*t, y + H*.8); }); g.stroke();
+      g.fillStyle = "#f4f6f8"; g.fillRect(x + W*.46, y + H*.02, W*.16, H*.2);      // bobine de film
+      g.strokeRect(x + W*.46, y + H*.02, W*.16, H*.2);
+      g.fillStyle = "#1c2a38"; g.fillRect(x + W*.6, y + H - H*.14, W*.1, H*.1);   // écran
+      g.fillStyle = "#dfe4ea"; g.fillRect(x + W*.92, -ch/2, W*.08, ch); g.strokeRect(x + W*.92, -ch/2, W*.08, ch);
+      break;
+    }
+    case "detecteur": {
+      g.fillStyle = "#eceff1"; g.fillRect(x + W*.22, y + H*.12, W*.56, H*.76);
+      g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x + W*.22, y + H*.12, W*.56, H*.76);
+      g.strokeStyle = "rgba(86,101,122,.6)"; g.beginPath();
+      for (let i = 1; i < 5; i++){ g.moveTo(x + W*.22 + W*.56*i/5, y + H*.12); g.lineTo(x + W*.22 + W*.56*i/5 - W*.08, y + H*.88); }
+      g.stroke();
+      g.fillStyle = "#d32f2f"; g.fillRect(x + W*.8, y + H*.78, W*.2, H*.22);
+      g.fillStyle = "#38424f"; g.font = "600 " + Math.max(6, Math.min(9, W*.12)) + "px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("DM", x + W*.5, 0);
+      break;
+    }
+    case "table_cond": {
+      g.fillStyle = "#dde3e9"; g.fillRect(x, y, W, H);
+      g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      g.fillStyle = "#f5c063";
+      for (let i = x + W*.06; i < x + W*.94; i += Math.max(8, W/7)) g.fillRect(i, y + H*.25, Math.max(3, W/30), H*.5);
+      break;
+    }
+    case "pupitre": case "moteur": {
+      g.fillStyle = kind === "moteur" ? "#5b6673" : "#e9edf1"; g.fillRect(x, y, W, H);
+      g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      g.fillStyle = kind === "moteur" ? "#3d4650" : "#1c2a38";
+      if (kind === "moteur"){ g.beginPath(); g.arc(x + W*.3, 0, Math.min(W, H)*.3, 0, 6.2832); g.fill(); }
+      else g.fillRect(x + W*.2, y + H*.25, W*.4, H*.5);
+      if (kind === "pupitre"){ g.fillStyle = "#d32f2f"; g.beginPath(); g.arc(x + W*.8, 0, Math.max(1.2, Math.min(W, H)*.15), 0, 6.2832); g.fill(); }
+      break;
+    }
+    case "rouleaux": {
+      g.fillStyle = "#e3e8ee"; g.fillRect(x, y, W, H);
+      g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      g.strokeStyle = "rgba(86,101,122,.55)"; g.lineWidth = .6; g.beginPath();
+      for (let i = x + 2; i < x + W; i += Math.max(2.5, W/16)){ g.moveTo(i, y + 2); g.lineTo(i, y + H - 2); }
+      g.stroke();
+      g.fillStyle = "#d32f2f"; g.fillRect(x + W - 2, y, 2, H);
+      k2dCartons(g, x, y, W, H, opt.cartons);
+      break;
+    }
+    case "palette": {
+      g.fillStyle = "#d9b98a"; g.fillRect(x, y, W, H);
+      g.strokeStyle = "#8a6a3a"; g.lineWidth = 1; g.strokeRect(x, y, W, H);
+      g.fillStyle = "#8a6a3a";
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j += 2) g.fillRect(x + (W - W*.1)*i/2, y + (H - H*.14)*j/2, W*.1, H*.14);
+      g.strokeStyle = "rgba(138,106,58,.6)"; g.beginPath();
+      for (let i = 1; i < 3; i++){ g.moveTo(x + W*i/3, y); g.lineTo(x + W*i/3, y + H); }
+      g.moveTo(x, 0); g.lineTo(x + W, 0); g.stroke();
+      break;
+    }
+    case "op": { pictoOperateur(g, 0, 0, Math.min(W, H), opt.face != null ? opt.face : 90); break; }
+    case "encart": {                                   // poste d'emballage cartons (flux vers +y)
+      const bw = W*.4;
+      g.fillStyle = hexA("#90a4ae", .14); g.strokeStyle = "rgba(86,101,122,.6)"; g.lineWidth = 1; g.setLineDash([8, 3, 2, 3]);
+      g.beginPath(); g.arc(0, 0, Math.max(W, H)*.69, 0, 6.2832); g.fill(); g.stroke(); g.setLineDash([]);   // zone d'intervention
+      g.strokeStyle = trait; g.lineWidth = 1;
+      [-1, 1].forEach(k => {                                                  // rabatteurs à gauche
+        g.beginPath(); g.moveTo(x, y + H*(.47 + k*.42)); g.lineTo(x - W*.76, y + H*(.47 + k*.42));
+        g.quadraticCurveTo(x - W*.55, y + H*.47, x, y + H*.47); g.stroke();
+      });
+      g.fillStyle = "#e0e5ea"; g.fillRect(x, y, W, H); g.strokeRect(x, y, W, H);
+      g.fillStyle = "#eef1f4"; g.fillRect(-bw/2, y, bw, H); g.strokeRect(-bw/2, y, bw, H);   // passage des cartons
+      g.fillStyle = "#cfd8dc"; g.fillRect(x, y, W, H*.19); g.strokeRect(x, y, W, H*.19);   // magasin
+      g.strokeRect(-W*.24, y + H*.03, W*.48, H*.12);
+      g.fillStyle = "#37474f"; g.fillRect(-bw*.3, y + H*.42, bw*.6, H*.1);       // tête de scotchage
+      g.strokeStyle = trait; g.beginPath(); g.moveTo(x - W*.67, y + H*.47); g.lineTo(0, y + H*.47); g.stroke();   // vérin
+      g.strokeRect(x - W*.75, y + H*.43, W*.1, H*.08);
+      g.beginPath(); g.moveTo(x + W, y + H*.95); g.lineTo(x + W*1.35, y + H*.7); g.moveTo(x + W, y + H*.95);   // porte
+      g.arc(x + W, y + H*.95, W*.4, -Math.PI*.2, -Math.PI*.5, true); g.stroke();
+      g.fillStyle = "#e9edf1"; g.fillRect(x + W, y + H*.2, W*.12, H*.16); g.strokeRect(x + W, y + H*.2, W*.12, H*.16);
+      g.fillStyle = "#38424f"; g.font = "600 " + Math.max(7, Math.min(11, W*.09)) + "px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.save(); g.translate(0, y + H*.72); g.fillText("EMBALLAGE CARTONS", 0, 0); g.restore();
+      break;
+    }
     case "belt": {
       g.fillStyle = opt.dark ? "#9aa3ad" : "#dfe4ea"; g.fillRect(x, y, W, H);
       g.strokeStyle = trait; g.lineWidth = 1; g.strokeRect(x, y, W, H);
       g.strokeStyle = "rgba(43,51,61,.35)"; g.lineWidth = .6; g.beginPath();
       const st = Math.max(4, H*.9);
       for (let i = st; i < W; i += st){ g.moveTo(x + i, y + 1); g.lineTo(x + i, y + H - 1); }
-      g.stroke(); break;
+      g.stroke(); k2dCartons(g, x, y, W, H, opt.cartons); break;
     }
     case "tunnel": case "oven": {
       cadre(kind === "oven" ? col : hexA(col, .85));
@@ -4242,6 +4370,34 @@ function kRassemblement(g, w, d, h, col){
    hauteur H. Les lignes complètes sont des listes de modules posés à leurs
    cotes réelles (plans du 13/11), mises à l'échelle de l'emprise saisie.
    ===================================================================== */
+/* Cartons posés en file sur un module : ouverts (vides), pleins (sachets visibles) ou fermés. */
+function kModCartons(g, L, bw, y, c, axeZ){
+  if (!c || !c.n) return;
+  const cl = Math.min(.6, L/c.n*.8), cw = Math.min(.32, bw*.85), ch = .22;
+  for (let i = 0; i < c.n; i++){
+    const t = -L/2 + L*(i + .5)/c.n;
+    const x = axeZ ? 0 : t, z = axeZ ? t : 0, w = axeZ ? cw : cl, d = axeZ ? cl : cw;
+    kCartonAt(g, w, d, ch, "#c8a06a", c.etat !== "ferme", x, y, z);
+    if (c.etat === "plein") kBox(g, w*.9, .02, d*.9, "#f5c063", x, y + ch*.85, z);
+  }
+}
+/* Opérateur debout, tenue blanche, regard selon face (degrés : 0 = +x, 90 = +z). */
+function kOpDebout(g, face){
+  const c = new THREE.Group(); c.rotation.y = Math.PI/2 - face*Math.PI/180; g.add(c);
+  const pant = "#e9edf1", blouse = "#eef2f5", peau = "#e8c9a0";
+  [-1, 1].forEach(k => { kBox(c, .13, .8, .14, pant, k*.1, .42, 0); kBox(c, .12, .07, .27, "#f5f5f5", k*.1, .035, .05); });
+  kBox(c, .38, .14, .24, pant, 0, .86, 0);
+  kBox(c, .42, .58, .25, blouse, 0, 1.2, 0);
+  [-1, 1].forEach(k => {
+    kBox(c, .1, .32, .11, blouse, k*.26, 1.3, .02);
+    kBox(c, .09, .09, .34, blouse, k*.22, 1.1, .2);
+    kSph(c, .05, .04, .06, "#90caf9", k*.21, 1.1, .4);
+  });
+  kCyl(c, .06, .06, peau, 0, 1.52, 0, "y", 10);
+  kSph(c, .105, .12, .11, peau, 0, 1.64, .02);
+  kSph(c, .12, .07, .125, "#ffffff", 0, 1.71, .01);
+  kBox(c, .13, .07, .02, "#e3f2fd", 0, 1.6, .12);
+}
 function kAt(g, x, z, fn){ const s = new THREE.Group(); s.position.set(x, 0, z); fn(s); g.add(s); return s; }
 const KMOD = {
   belt(g, L, D, H, col, opt){
@@ -4249,6 +4405,7 @@ const KMOD = {
     const bh = opt.bh || Math.min(.9, H - .05), bw = Math.min(D*.85, opt.bw || 1.4);
     kBande(g, L, bw, bh, 0, 0, opt.dark ? K_MAILLE : K_BANDE);
     kJambes(g, L, bw*.85, bh - .05, opt.pas || 2.2);
+    if (opt.cartons) kModCartons(g, L, bw, bh + .015, opt.cartons);
   },
   carter(g, L, D, H, col, opt){                    // poste sous carter vitré
     KMOD.belt(g, L, D, H, col, opt);
@@ -4422,6 +4579,120 @@ const KMOD = {
   /* Convoyeur courbe : secteur d'anneau. Centre de courbure à un coin de
      l'emprise (tl, tr, br, bl) ; rayon extérieur = plus petit côté.
      L'arc part du bord latéral et tourne de `sweep` degrés. */
+  /* ---- Ligne de conditionnement (v22) ---- */
+  slat(g, L, D, H, col, opt){                      // tapis à lattes d'alimentation
+    opt = opt || {};
+    const bh = .9, bw = Math.min(D*.9, .5), ns = opt.sections || 1;
+    kJambes(g, L, bw*.85, bh - .06, 1.5);
+    [-1, 1].forEach(k => kInox(g, L, .12, .03, 0, bh - .04, k*(bw/2 + .02)));
+    const nl = Math.max(6, Math.round(L/.06));
+    for (let i = 0; i < nl; i++) kBox(g, .045, .02, bw, i % 2 ? "#d7dde3" : "#c3cbd3", -L/2 + L*(i + .5)/nl, bh, 0);
+    for (let s = 1; s < ns; s++) kBox(g, .04, .06, bw + .08, "#5b6673", -L/2 + L*s/ns, bh + .01, 0);   // jonction des tronçons
+    kCylI(g, .05, bw, -L/2, bh - .03, 0, "z", 14); kCylI(g, .05, bw, L/2, bh - .03, 0, "z", 14);
+    kBox(g, .28, .2, .18, "#5b6673", -L/2 + .2, bh - .2, bw/2 + .16);           // moteur
+  },
+  flowpack(g, L, D, H, col){                       // ensacheuse horizontale flowpack
+    const bh = .92, bw = Math.min(D*.5, .45), xc = -L*.12;
+    kJambes(g, L*.42, bw, bh - .06, 1.2);
+    kAt(g, -L*.29, 0, s => {                                                     // convoyeur d'alimentation à taquets
+      kBande(s, L*.42, bw, bh, 0, 0, "#d7dde3");
+      for (let i = 0; i < 10; i++) kBox(s, .015, .05, bw*.9, "#2b333d", -L*.21 + L*.42*(i + .5)/10, bh + .04, 0);
+      [-1, 1].forEach(k => kInox(s, L*.42, .06, .015, 0, bh + .05, k*(bw/2 + .01)));
+    });
+    const bx = L*.2, bwid = L*.58;                                               // bâti principal
+    kBox(g, bwid, H*.55, D*.82, "#e3e8ee", bx, H*.275, -D*.04, kShiny("#e3e8ee"));
+    kBox(g, bwid*.98, .03, D*.84, "#9aa5b1", bx, H*.55, -D*.04);
+    kBox(g, bwid*.5, H*.32, D*.55, "#b6c2cf", bx - bwid*.2, H*.55 + H*.16, -D*.1, kShiny("#b6c2cf"));   // tête de formage
+    kBox(g, bwid*.32, H*.3, D*.62, "#cfd8dc", bx + bwid*.3, H*.55 + H*.15, -D*.05, kShiny("#cfd8dc"));   // mâchoires de soudure
+    kBox(g, bwid*.3, H*.25, .01, K_VITRE, bx + bwid*.3, H*.55 + H*.15, D*.27, kGlass());
+    const bob = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, D*.45, 26), mat("#f4f6f8"));   // bobine de film
+    bob.rotation.x = Math.PI/2; bob.position.set(bx - bwid*.38, H*.62 + .3, -D*.28); g.add(bob);
+    kCylI(g, .06, D*.5, bx - bwid*.38, H*.62 + .3, -D*.28, "z", 12, K_INOX_F);
+    kCyl(g, .29, .02, "#90caf9", bx - bwid*.38, H*.62 + .3, -D*.28 + D*.23, "z", 26);
+    kBox(g, L*.12, .03, bw, K_BANDE, L/2 - L*.06, bh, 0);                       // tapis de sortie
+    kCylI(g, .025, H*.5, xc + L*.25, H*.75, D*.4, "y", 8);                        // potence + écran
+    kBox(g, .42, .3, .06, "#e9edf1", xc + L*.25, H + .05, D*.42);
+    kBox(g, .34, .22, .01, "#1c2a38", xc + L*.25, H + .05, D*.455);
+    kCyl(g, .03, .03, "#d32f2f", xc + L*.25 + .26, H*.9, D*.42, "z", 12);
+  },
+  detecteur(g, L, D, H, col){                      // détecteur de métaux : tunnel sur le tapis, éjection, bac verrouillé
+    const bh = .9;
+    kBox(g, L*.55, .42, D*.75, "#eceff1", 0, bh + .21, 0, kShiny("#eceff1"));
+    kBox(g, L*.56, .2, .58, "#2b333d", 0, bh + .08, 0);
+    kBox(g, .2, .14, .02, "#1c2a38", 0, bh + .32, D*.38);
+    kCyl(g, .03, .02, "#43a047", .14, bh + .3, D*.38, "z", 10);
+    kBox(g, .3, .1, .1, K_JAUNE, L*.38, bh + .1, -D*.32);                          // vérin d'éjection
+    kBox(g, .3, .45, .3, "#d32f2f", L*.38, .23, D*.36);                            // bac de rejet verrouillé
+    kBox(g, .06, .06, .02, K_NOIR, L*.38, .38, D*.36 + .16);
+  },
+  table_cond(g, L, D, H, col){                     // plan de travail inox, étagère basse, sachets
+    const ht = Math.min(H, .92);
+    kInox(g, L, .04, D, 0, ht - .02, 0);
+    kInox(g, L, .03, D*.85, 0, .2, 0, K_INOX_F);
+    kJambes(g, L, D*.8, ht - .04, 1.6);
+    for (let x = -L/2 + .5; x < L/2 - .3; x += .9)
+      for (let j = 0; j < 3; j++) kBox(g, .2, .035, .14, j % 2 ? "#ffd27f" : "#f5c063", x, ht + .02 + j*.036, 0);   // sachets
+  },
+  pupitre(g, L, D, H, col){                        // armoire de commande sur pied + moteur
+    kCylI(g, .04, H*.7, 0, H*.35, 0, "y", 10);
+    kBox(g, Math.min(L*.6, .45), .4, Math.min(D, .22), "#e9edf1", 0, H*.75, 0);
+    kBox(g, .3, .2, .01, "#1c2a38", 0, H*.78, Math.min(D, .22)/2 + .005);
+    kCyl(g, .035, .035, "#d32f2f", .16, H*.66, Math.min(D, .22)/2 + .02, "z", 12);
+    kCyl(g, .025, .03, "#2e7d32", -.16, H*.66, Math.min(D, .22)/2 + .02, "z", 10);
+  },
+  moteur(g, L, D, H, col){                         // motoréducteur
+    kCyl(g, Math.min(D, .2)*.5, L*.55, "#3d4650", -L*.18, Math.min(H, .9) - .15, 0, "x", 16);
+    kBox(g, L*.4, .22, Math.min(D, .22), "#5b6673", L*.28, Math.min(H, .9) - .15, 0);
+  },
+  rouleaux(g, L, D, H, col, opt){                  // table à rouleaux libres de sortie
+    opt = opt || {};
+    const bh = .8, bw = Math.min(D*.9, 1.1);
+    kJambes(g, L, bw*.9, bh - .05, 1.5);
+    [-1, 1].forEach(k => kInox(g, L, .08, .03, 0, bh, k*(bw/2 + .015)));
+    const n = Math.max(4, Math.round(L/.1));
+    for (let i = 0; i <= n; i++) kCylI(g, .025, bw, -L/2 + L*i/n, bh, 0, "z", 8);
+    kBox(g, .05, .14, bw, "#d32f2f", L/2 - .03, bh + .07, 0);                   // butée
+    kModCartons(g, L, bw, bh + .03, opt.cartons);
+  },
+  palette(g, L, D, H, col){                        // europalette chargée de cartons
+    kBox(g, L, .02, D, "#c9a26b", 0, .134, 0);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) kBox(g, .14, .1, .14, "#b08850", -L/2 + .07 + (L - .14)*i/2, .07, -D/2 + .07 + (D - .14)*j/2);
+    for (let i = 0; i < 3; i++) kBox(g, L, .022, .1, "#c9a26b", 0, .011, -D/2 + .05 + (D - .1)*i/2);
+    for (let c = 0; c < 2; c++) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++)
+      kCartonAt(g, L/3 - .02, D/2 - .02, .25, "#c8a06a", false, -L/3 + L/3*i, .145 + c*.25, -D/4 + D/2*j);
+  },
+  op(g, L, D, H, col, opt){ kOpDebout(g, (opt && opt.face != null) ? opt.face : 90); },
+  encart(g, L, D, H, col){                         // poste d'emballage cartons, flux selon +z
+    const bh = .85, bw = Math.min(L*.4, .6), Hm = Math.max(1.8, H);
+    [-1, 1].forEach(a => [-1, 1].forEach(k => kInox(g, .07, Hm, .07, a*(L/2 - .04), Hm/2, k*(D/2 - .04))));   // bâti
+    [-1, 1].forEach(k => { kInox(g, L, .07, .07, 0, Hm - .035, k*(D/2 - .04)); kInox(g, .07, .07, D, k*(L/2 - .04), Hm - .035, 0); });
+    const bs = new THREE.Group(); bs.rotation.y = Math.PI/2; kBande(bs, D*.98, bw, bh, 0, 0); g.add(bs);   // tapis dans le sens du flux
+    [-1, 1].forEach(k => kInox(g, .04, bh - .05, .04, k*(bw/2 + .05), (bh - .05)/2, 0));
+    kBox(g, L*.85, .5, D*.2, "#cfd8dc", 0, Hm - .3, -D*.38, kShiny("#cfd8dc"));   // magasin de cartons à plat
+    kBox(g, L*.6, .4, D*.16, "#e9edf1", 0, Hm - .32, -D*.24);
+    kBox(g, bw*.6, .24, .32, "#37474f", 0, bh + .5, D*.08);                       // tête de scotchage supérieure
+    kCylI(g, .05, .1, 0, bh + .32, D*.08, "y", 10, "#90a4ae");
+    kCyl(g, .09, .05, "#c8b48a", 0, bh + .5, D*.08 - .2, "x", 18);                 // rouleau d'adhésif
+    [-1, 1].forEach(k => {                                                          // guides latéraux et têtes latérales
+      kInox(g, .02, .25, D*.7, k*(bw/2 + .02), bh + .17, D*.05);
+      kBox(g, .14, .2, .3, "#37474f", k*(bw/2 + .14), bh + .15, D*.25);
+    });
+    [-1, 1].forEach(k => {                                                          // rabatteurs (ailes) côté gauche
+      const w2 = new THREE.Group(); w2.position.set(-L/2, bh + .25, D*(-.05 + k*.18)); w2.rotation.y = k*.55; g.add(w2);
+      kInox(w2, L*.65, .02, .02, -L*.32, 0, 0);
+      kInox(w2, L*.65, .3, .01, -L*.32, -.15, 0, K_INOX_F);
+    });
+    kCylI(g, .03, L*.7, -L/2 - L*.3, bh + .45, D*.02, "x", 10);                     // vérin de pliage
+    kCyl(g, .05, .14, "#5b6673", -L - .05, bh + .45, D*.02, "x", 12);
+    [-1, 1].forEach(k => kBox(g, .01, Hm - bh - .1, D*.95, K_VITRE, k*(L/2 - .005), bh + (Hm - bh - .1)/2 + .05, 0, kGlass()));   // carters vitrés
+    const po = new THREE.Group(); po.position.set(L/2, 0, D*.42); po.rotation.y = -.6; g.add(po);   // porte entrouverte côté droit
+    kBox(po, .01, Hm - .4, D*.4, K_VITRE, 0, (Hm - .4)/2 + .25, -D*.2, kGlass());
+    kInox(po, .03, Hm - .4, .03, 0, (Hm - .4)/2 + .25, -D*.4);
+    kBox(g, .14, .5, .32, "#e9edf1", L/2 + .09, 1.3, -D*.2);                       // armoire B15
+    kBox(g, .01, .3, .2, "#1c2a38", L/2 + .165, 1.35, -D*.2);
+    kCyl(g, .03, .03, "#d32f2f", L/2 + .175, 1.1, -D*.2, "x", 12);
+    kModCartons(g, D*.9, bw, bh + .02, {n:1, etat:"ferme"}, true);
+  },
   curve(g, L, D, H, col, opt){
     opt = opt || {};
     const R = Math.min(L, D), B = opt.B || Math.max(.4, Math.min(1.2, R*.45)), rm = R - B/2;
@@ -4453,7 +4724,7 @@ const KMOD = {
 /* Module seul : les modules en longueur sont tournés si l'emprise est en travers. */
 function kMod(kind, g, L, D, H, col, opt){
   const f = KMOD[kind] || KMOD.belt;
-  const fixe = kind === "curve" || kind === "petrissage" || kind === "spiral_box" || kind === "spiral_open" || kind === "scarif";
+  const fixe = kind === "curve" || kind === "petrissage" || kind === "spiral_box" || kind === "spiral_open" || kind === "scarif" || kind === "op" || kind === "encart" || kind === "palette" || kind === "detecteur";
   if (!fixe && D > L*1.15){
     const s = new THREE.Group(); s.rotation.y = Math.PI/2; f(s, D, L, H, col, opt); g.add(s);
   } else f(g, L, D, H, col, opt);
@@ -4519,6 +4790,30 @@ const LINE_LAYOUTS = {
     {k:"guillotine", x:[12.93, 14.92], z:[0.05, 1.45]},
     {k:"belt", x:[14.92, 15.96], z:[0.15, 1.35]}
   ]},
+  ligne_condi_det: {W:11.66, D:7.73, H:2.0, mods:[                                   // plan fourni, 6 cartons/min
+    {k:"palette", x:[1.09, 2.32], z:[1.91, 2.73], H:1.0},
+    {k:"op", x:[0.19, 0.79], z:[1.6, 2.1], o:{face:-20}},
+    {k:"slat", x:[0, 2.9], z:[0.77, 1.21], H:1.0, o:{sections:2}},
+    {k:"flowpack", x:[2.9, 5.75], z:[0.52, 1.46], H:1.7},
+    {k:"belt", x:[5.75, 10.33], z:[0.65, 1.21], o:{bw:.56, cartons:{n:8, etat:"ouvert"}}},
+    {k:"belt", x:[10.33, 11.66], z:[0.65, 1.21], o:{bw:.56}},
+    {k:"table_cond", x:[6.6, 11.05], z:[0.28, 0.65], H:.92},
+    {k:"pupitre", x:[5.95, 6.6], z:[0.0, 0.3], H:1.5},
+    {k:"pupitre", x:[11.05, 11.66], z:[0.0, 0.3], H:1.5},
+    {k:"detecteur", x:[5.95, 6.65], z:[0.5, 1.36], H:1.5},
+    {k:"moteur", x:[6.32, 6.73], z:[1.36, 1.56], H:.9},
+    {k:"op", x:[6.63, 7.23], z:[-0.12, 0.28], o:{face:90}},
+    {k:"op", x:[7.74, 8.34], z:[-0.12, 0.28], o:{face:90}},
+    {k:"op", x:[8.7, 9.3], z:[-0.12, 0.28], o:{face:90}},
+    {k:"op", x:[9.65, 10.25], z:[-0.12, 0.28], o:{face:90}},
+    {k:"curve", c:[10.33, 1.67], r:.73, corner:"bl", B:.57},
+    {k:"curve", c:[10.33, 1.67], r:.73, corner:"tl", B:.57},
+    {k:"belt", x:[5.15, 10.33], z:[2.11, 2.69], o:{bw:.56, cartons:{n:8, etat:"plein"}}},
+    {k:"belt", x:[5.15, 5.84], z:[2.69, 3.63], o:{bw:.56}},
+    {k:"encart", x:[4.77, 6.28], z:[3.63, 6.13], H:2.0},
+    {k:"rouleaux", x:[4.92, 6.13], z:[6.13, 7.69], o:{cartons:{n:2, etat:"ferme"}}},
+    {k:"op", x:[4.14, 4.74], z:[6.55, 7.05], o:{face:-60}}
+  ]},
   fritsch: {W:12.21, D:2.0, H:1.8, mods:[
     {k:"carter", x:[0, 1.82], z:[0.45, 1.55]},
     {k:"gantries", x:[1.82, 2.43], z:[0.5, 1.5], o:{pas:.3}},
@@ -4532,6 +4827,7 @@ const LINE_LAYOUTS = {
 };
 function kLigne(g, w, d, h, col, o){
   const L = LINE_LAYOUTS[o.type || o.id]; if (!L) return KMOD.belt(g, w, d, h, col);
+  if (h < .5) h = L.H;                                     // ancienne emprise posée à plat : hauteur de référence
   const sx = w/L.W, sz = d/L.D, sh = h/L.H, sr = Math.min(sx, sz);
   L.mods.forEach(m => {
     if (m.k === "curve"){
