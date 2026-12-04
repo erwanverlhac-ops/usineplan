@@ -479,6 +479,8 @@ const CATALOG = [
   {id:"mouton",   fam:"Abords et vivant", cat:"equip",     shape:"sheep", label:"Mouton (éco-pâturage)", w:1.2,d:.6, h:.9,  color:"#e8e3d9", zone:"ext", vivant:true, note:"Éco-pâturage possible sur les abords enherbés, mais clôturé et tenu à l'écart des quais et des zones de stockage."},
   {id:"ruche",    fam:"Abords et vivant", cat:"equip",     shape:"hive",  label:"Ruche",                 w:.5, d:.45,h:.8,  color:"#c9a227", zone:"ext", vivant:true, note:"En limite de site, entrée tournée à l'opposé des bâtiments, à plus de 30 m des quais et des ouvrants."},
   {id:"operateur",fam:"Abords et vivant", cat:"equip",     shape:"person",label:"Opérateur",             w:.6, d:.4, h:1.75,color:"#4cc9f0", zone:"propre", vivant:true, note:"Repère d'effectif au poste : sert à vérifier les dégagements, les croisements et la largeur des allées."},
+  {id:"tabouret",  fam:"Abords et vivant", cat:"equip", shape:"stool",   label:"Tabouret assis-debout", w:.45, d:.45, h:.75, color:"#37474f", zone:"propre", note:"Assise inclinée vers l'avant, hauteur réglable (0,65 à 0,85 m), embase lestée. Le plan de travail se règle entre 0,85 et 1,0 m."},
+  {id:"tabouret_op", fam:"Abords et vivant", cat:"equip", shape:"stool_op", label:"Opérateur sur tabouret assis-debout", w:.6, d:.75, h:1.65, color:"#eef2f5", zone:"propre", vivant:true, note:"Opérateur en appui assis-debout, tourné vers son poste (face +Z de l'élément). Prévoir 0,8 m de dégagement derrière lui."},
   {id:"sol_carrel",fam:"Bâtiments", cat:"structure", shape:"tiles",      label:"Sol carrelé",             w:12, d:8,  h:.02, color:"#cfd8dc", zone:"ext", note:"Carrelage à joints époxy, classement antidérapant R11 minimum en zone humide. Pente de 1,5 % vers les caniveaux."},
   {id:"sol_resine",fam:"Bâtiments", cat:"structure", shape:"tiles",      label:"Sol résine alimentaire",  w:12, d:8,  h:.02, color:"#9ba7b0", zone:"ext", resine:true, note:"Résine sans joint, remontées en plinthe à gorge arrondie : pas d'angle droit où la souillure s'accroche."},
   {id:"pass_pieton",fam:"Bâtiments",cat:"structure", shape:"crossing",   label:"Passage piéton (extérieur)", w:6, d:3, h:.02, color:"#eceff1", zone:"ext", note:"Au droit des cheminements, visible depuis la cabine PL. Éclairage et marquage rétroréfléchissant."},
@@ -568,6 +570,10 @@ const CATALOG = [
   {id:"pal_beurre",  fam:"Boulangerie et pâtisserie", cat:"equip", shape:"butter",       label:"Palette de beurre plaque",   w:1.2,d:.8, h:1.2, color:"#e8d9a0", zone:"froid",  note:"Beurre de tourage en plaques. Tempérage à 12-14 °C avant laminage, jamais à température ambiante d'atelier."},
 
   /* Logistique */
+  {id:"carton_ferme", fam:"Logistique", cat:"equip", shape:"carton", label:"Carton fermé", w:.4, d:.3, h:.2, color:"#c8a06a", zone:"grise", note:"Carton américain fermé et scotché. Ajuster les cotes au format réel du conditionnement."},
+  {id:"carton_ouvert", fam:"Logistique", cat:"equip", shape:"carton", label:"Carton ouvert", w:.4, d:.3, h:.2, color:"#c8a06a", zone:"propre", note:"Carton en cours de remplissage, rabats ouverts. Les cartons nus restent hors des zones de production non conditionnée."},
+  {id:"croissant", fam:"Logistique", cat:"equip", shape:"croissant", label:"Croissant", w:.15, d:.09, h:.055, color:"#d08a35", zone:"propre", note:"Croissant cuit, environ 60 g."},
+  {id:"plaque_croissants", fam:"Logistique", cat:"equip", shape:"tray_croissant", label:"Plaque de croissants (600 × 400)", w:.6, d:.4, h:.07, color:"#b0b8c0", zone:"propre", note:"Plaque perforée 600 × 400 mm, 12 croissants."},
   {id:"rack",       fam:"Logistique", cat:"equip", shape:"rack",        label:"Rack palettes 3 niveaux", w:2.7,d:1.1,h:6,   color:"#4f7fb0", zone:"froid"},
   {id:"empl_pal",   fam:"Logistique", cat:"equip", shape:"footprint",   label:"Emplacement palette",     w:1.2,d:.8, h:.05, color:"#7b8899", zone:"grise"},
   {id:"palette",    fam:"Logistique", cat:"equip", shape:"pallet",      label:"Palette chargée (EUR)",   w:1.2,d:.8, h:1.5, color:"#b98b4e", zone:"grise"},
@@ -677,6 +683,7 @@ const CATALOG = [
      les orienter, puis les relier par des convoyeurs droits et courbes. */
   {id:"conv_courbe90", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor_curve", sweep:90, label:"Convoyeur courbe 90°", w:2.2, d:2.2, h:.95, color:"#aab6c4", zone:"propre", note:"Rayon extérieur = largeur de l'emprise. Entrée par le bord gauche, sortie par le bord haut (avant rotation) : tourner l'élément pour choisir le sens du virage."},
   {id:"conv_courbe45", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor_curve", sweep:45, label:"Convoyeur courbe 45°", w:2.2, d:2.2, h:.95, color:"#aab6c4", zone:"propre", note:"Rayon extérieur = largeur de l'emprise. Entrée par le bord gauche, virage de 45° vers le haut (avant rotation)."},
+  {id:"conv_2niv", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor2", label:"Convoyeur 2 niveaux (produit / retour)", w:6, d:.8, h:1.3, color:"#aab6c4", zone:"propre", note:"Tapis produit en haut, tapis de retour en bas en sens inverse (cartons pleins, déchets). Pas de carter latéral : accès des deux côtés. Régler les hauteurs et générer les postes dans le panneau de propriétés."},
   {id:"conv_liaison", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"line_module", kind:"belt", label:"Convoyeur de liaison", w:3, d:1, h:.95, color:"#aab6c4", zone:"propre", note:"Tapis droit de transfert entre deux modules : régler la longueur (L) à la demande."},
   {id:"mod_petrissage", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"line_module", kind:"petrissage", label:"Îlot de pétrissage (pétrins, rail de cuves, basculeur)", w:5.4, d:13.5, h:3.2, color:"#b6c2cf", zone:"propre", note:"Module de tête de la ligne Mecatherm : deux pétrins spirale, cuves sur rail, élévateur-basculeur, dosage eau et ingrédients."},
   {id:"mod_division", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"line_module", kind:"division", label:"Division / laminage / façonnage", w:11.4, d:3, h:2.2, color:"#b6c2cf", zone:"propre"},
@@ -1177,6 +1184,20 @@ function pictoRassemblement(g, cx, cy, S){
   });
   g.restore();
 }
+/* Croissant vu de dessus : croissant de lune galbé, nervures. */
+function pictoCroissant(g, cx, cy, W, H, col){
+  const rx = W/2, ry = H/2;
+  g.save(); g.translate(cx, cy);
+  g.fillStyle = col; g.strokeStyle = shade(col, -.4); g.lineWidth = Math.max(.5, Math.min(W, H)*.05);
+  g.beginPath();
+  g.moveTo(-rx, ry*.55);
+  g.bezierCurveTo(-rx*.8, -ry*1.25, rx*.8, -ry*1.25, rx, ry*.55);
+  g.bezierCurveTo(rx*.55, ry*.05, -rx*.55, ry*.05, -rx, ry*.55);
+  g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = shade(col, -.3); g.lineWidth = Math.max(.4, Math.min(W, H)*.04); g.beginPath();
+  [-.45, -.15, .15, .45].forEach(t => { g.moveTo(rx*t*1.05, -ry*.7 + Math.abs(t)*ry*.6); g.lineTo(rx*t*.9, ry*.15 + Math.abs(t)*ry*.3); });
+  g.stroke(); g.restore();
+}
 /* Pictogramme RIA (carré rouge, dévidoir). */
 function pictoRIA(g, cx, cy, S){
   const a = S/2;
@@ -1384,6 +1405,82 @@ function drawShape(g, def, o, W, H, thumb){
       const S0 = thumb ? Math.min(W, H)*.9 : Math.max(20, Math.min(W, H)*.55);
       pictoRassemblement(g, 0, 0, S0);
       break;
+    }
+    case "stool": {                                      // tabouret assis-debout : embase + assise
+      const R = Math.min(W, H)/2;
+      g.fillStyle = "rgba(43,51,61,.25)"; g.beginPath(); g.arc(0, 0, R, 0, 6.2832); g.fill();
+      g.strokeStyle = "#2b333d"; g.lineWidth = 1; g.stroke();
+      g.fillStyle = col; g.beginPath(); g.ellipse(0, R*.12, R*.72, R*.62, 0, 0, 6.2832); g.fill();
+      g.strokeStyle = shade(col, .35); g.lineWidth = 1; g.stroke();
+      break;
+    }
+    case "stool_op": {                                   // opérateur assis-debout, tourné vers +Z (bas du plan local)
+      const s = W / Math.max(o.w, .01), R = Math.max(2.5, s*.2);
+      g.fillStyle = "rgba(43,51,61,.2)"; g.beginPath(); g.arc(0, -H*.22, R*1.05, 0, 6.2832); g.fill();   // embase du tabouret
+      g.fillStyle = "#2b3a4a";                                                    // jambes vers l'avant
+      [-1, 1].forEach(k => { rr2(g, k*R*.5 - R*.22, -H*.1, R*.44, H*.5, R*.2); g.fill(); });
+      g.fillStyle = col; g.strokeStyle = shade(col, -.45); g.lineWidth = 1;     // épaules
+      g.beginPath(); g.ellipse(0, -H*.18, W*.38, R*.55, 0, 0, 6.2832); g.fill(); g.stroke();
+      g.strokeStyle = col; g.lineWidth = Math.max(1.5, R*.35); g.lineCap = "round";   // bras vers le poste
+      g.beginPath(); [-1, 1].forEach(k => { g.moveTo(k*W*.3, -H*.16); g.lineTo(k*W*.18, H*.32); }); g.stroke(); g.lineCap = "butt";
+      g.fillStyle = "#f5f5f5"; g.beginPath(); g.arc(0, -H*.2, R*.48, 0, 6.2832); g.fill();   // charlotte
+      g.strokeStyle = "#90a4ae"; g.lineWidth = .8; g.stroke();
+      break;
+    }
+    case "carton": {
+      if (o.type === "carton_ouvert"){
+        const fl = Math.min(W, H)*.42;                                             // rabats ouverts vers l'extérieur
+        g.fillStyle = shade(col, .18); g.strokeStyle = shade(col, -.4); g.lineWidth = .8;
+        [[x, y - fl, W, fl], [x, y + H, W, fl], [x - fl, y, fl, H], [x + W, y, fl, H]].forEach(r => { g.fillRect(...r); g.strokeRect(...r); });
+        g.fillStyle = col; g.fillRect(x, y, W, H); g.strokeRect(x, y, W, H);
+        g.fillStyle = shade(col, -.25); g.fillRect(x + W*.06, y + H*.06, W*.88, H*.88);   // intérieur
+      } else {
+        g.fillStyle = col; g.fillRect(x, y, W, H);
+        g.strokeStyle = shade(col, -.45); g.lineWidth = 1; g.strokeRect(x, y, W, H);
+        g.strokeStyle = shade(col, -.2); g.lineWidth = .8; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + W, 0); g.stroke();   // jonction des rabats
+        g.fillStyle = "rgba(236,226,200,.85)"; g.fillRect(x, -Math.max(1, H*.09), W, Math.max(2, H*.18));   // adhésif
+      }
+      break;
+    }
+    case "croissant": {
+      pictoCroissant(g, 0, 0, W, H, col);
+      break;
+    }
+    case "tray_croissant": {
+      g.fillStyle = col; rr2(g, x, y, W, H, Math.min(W, H)*.06); g.fill();
+      g.strokeStyle = shade(col, -.4); g.lineWidth = 1; g.stroke();
+      g.fillStyle = shade(col, -.12); g.fillRect(x + W*.03, y + H*.04, W*.94, H*.92);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++)
+        pictoCroissant(g, x + W*(i + .5)/4, y + H*(j + .5)/3, W*.21, H*.24, "#d08a35");
+      break;
+    }
+    case "conveyor2": {                                  // convoyeur 2 niveaux : retour en bas (large), produit en haut (étroit)
+      const hz = W >= H, L = hz ? W : H, D = hz ? H : W;
+      g.save(); if (!hz) g.rotate(Math.PI/2);
+      const lx = -L/2, ly = -D/2, dh = D*.55;
+      g.fillStyle = "#e8e2d0"; g.fillRect(lx, ly, L, D);                           // tapis de retour (bas)
+      g.strokeStyle = shade(col, -.45); g.lineWidth = 1.2; g.strokeRect(lx, ly, L, D);
+      g.strokeStyle = "rgba(90,102,118,.75)"; g.lineWidth = 1; g.setLineDash([4, 3]);   // flèches retour, sur les marges visibles
+      const ar = (y0, sens) => { const a0 = lx + L*.15, a1 = lx + L*.85, t = sens > 0 ? a1 : a0;
+        g.beginPath(); g.moveTo(a0, y0); g.lineTo(a1, y0); g.stroke(); g.setLineDash([]);
+        g.beginPath(); g.moveTo(t - sens*5, y0 - 3); g.lineTo(t, y0); g.lineTo(t - sens*5, y0 + 3); g.stroke(); g.setLineDash([4, 3]); };
+      const ym = (D - dh)/4;
+      ar(ly + ym, -1); ar(-ly - ym, -1); g.setLineDash([]);
+      g.fillStyle = shade(col, .1); g.fillRect(lx + L*.01, -dh/2, L*.98, dh);   // tapis produit (haut)
+      g.strokeStyle = shade(col, -.5); g.lineWidth = 1.2; g.strokeRect(lx + L*.01, -dh/2, L*.98, dh);
+      g.fillStyle = "#f3f0e6"; g.fillRect(lx + L*.02, -dh*.38, L*.96, dh*.76);
+      const sp = Math.max(6, (W / Math.max(o.w, .01)) * .6);                       // chevrons de sens (aller)
+      g.strokeStyle = shade(col, -.35); g.lineWidth = 1.2; g.beginPath();
+      for (let i = lx + sp; i < lx + L - sp*.5; i += sp){ g.moveTo(i - dh*.12, -dh*.22); g.lineTo(i, 0); g.lineTo(i - dh*.12, dh*.22); }
+      g.stroke();
+      const pas = Math.max(4, L / Math.max(2, Math.round(Math.max(o.w, o.d)/2)));  // supports du tapis haut
+      g.fillStyle = "#5b6673";
+      for (let i = lx; i <= lx + L + .1; i += pas) [-1, 1].forEach(k => g.fillRect(i - 1.5, k*dh/2 - 1.5, 3, 3));
+      if (D > 22){
+        g.fillStyle = "#38424f"; g.font = "600 9px system-ui,sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
+        g.fillText("haut " + fmt(o.hh || 1.2, 2) + " m · bas " + fmt(o.hb || .85, 2) + " m", lx + 4, ly + ym + 7);
+      }
+      g.restore(); break;
     }
     case "boot_wash": {                                  // lave-bottes à passage obligé + lave-mains + tourniquet
       const s = W / Math.max(o.w, .01), jb = Math.min(H*.2, Math.max(2, s*.16));
@@ -2373,7 +2470,7 @@ function drawObj2D(o){
       ctx.fillStyle = "#5a6676"; ctx.font = "10px system-ui,sans-serif";
       ctx.fillText(fmt(o.w,1) + " × " + fmt(o.d,1) + " m — " + fmt(o.w*o.d,0) + " m²", tl.x + 6, tl.y + 30);
     }
-  } else if (!o.arc && Math.max(W,H) > 26 && c.zoom > 5){
+  } else if (!o.arc && !o.gen && Math.max(W,H) > 26 && c.zoom > 5){
     ctx.font = "10px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#38424f";
     const t = o.label.length > 22 ? o.label.slice(0,21) + "…" : o.label;
     const off = Math.max(W,H)/2 + 8;
@@ -3622,6 +3719,115 @@ function kChaussette(g, w, d, h, col){
 }
 
 
+
+/* =====================================================================
+   Postes et produits (v20) : tabourets, opérateur assis-debout, cartons,
+   croissants, convoyeur 2 niveaux
+   ===================================================================== */
+function kTabouret(g, w, d, h, col, z0){
+  z0 = z0 || 0; const sh = h, rb = Math.min(w, d)*.46;
+  kCyl(g, rb, .035, "#2b333d", 0, .018, z0, "y", 24);                       // embase lestée
+  kCyl(g, rb*.95, .01, "#455a64", 0, .04, z0, "y", 24);
+  kCylI(g, .032, sh*.55, 0, .04 + sh*.275, z0, "y", 12, "#9aa3ad");           // vérin
+  kCylI(g, .024, sh*.3, 0, .04 + sh*.55 + sh*.15, z0, "y", 12);
+  const as = new THREE.Group(); as.position.set(0, sh - .03, z0); as.rotation.x = .2; g.add(as);   // assise inclinée vers l'avant (+z)
+  kCyl(as, Math.min(w, d)*.4, .06, col, 0, 0, 0, "y", 24, kShiny(col));
+  kBox(as, Math.min(w, d)*.5, .03, .06, "#2b333d", 0, -.04, -.08);
+  kBox(g, .03, .03, .14, K_NOIR, .07, sh - .14, z0 - .05);                  // manette de réglage
+}
+/* Opérateur perché sur un tabouret assis-debout, face +z : tenue blanche, charlotte. */
+function kOpTabouret(g, w, d, h, col){
+  const sc = h/1.65, zs = -d*.22, sh = .74*sc, pant = "#e9edf1", peau = "#e8c9a0";
+  kTabouret(g, .45, .45, sh, "#37474f", zs);
+  const c = new THREE.Group(); c.position.z = zs; g.add(c);
+  kBox(c, .36*sc, .16*sc, .26*sc, pant, 0, sh + .07*sc, .02);                // bassin
+  [-1, 1].forEach(k => {
+    const cu = new THREE.Group(); cu.position.set(k*.1*sc, sh + .05*sc, .08*sc); cu.rotation.x = .85; c.add(cu);   // cuisses
+    kBox(cu, .14*sc, .14*sc, .44*sc, pant, 0, 0, .2*sc);
+    const gx = k*.1*sc, gy = sh + .05*sc - Math.sin(.85)*.42*sc, gz = .08*sc + Math.cos(.85)*.42*sc;   // genou
+    kBox(c, .12*sc, gy - .06*sc, .13*sc, pant, gx, (gy + .06*sc)/2, gz + .02);   // tibias
+    kBox(c, .12*sc, .07*sc, .27*sc, "#f5f5f5", gx, .035*sc, gz + .08*sc);     // chaussures de sécurité
+  });
+  const bu = new THREE.Group(); bu.position.set(0, sh + .14*sc, .02); bu.rotation.x = .14; c.add(bu);   // buste penché vers le poste
+  kBox(bu, .42*sc, .56*sc, .25*sc, col, 0, .28*sc, 0);
+  kBox(bu, .43*sc, .05*sc, .26*sc, shade(col, -.12), 0, .02*sc, 0);
+  [-1, 1].forEach(k => {
+    kBox(bu, .1*sc, .32*sc, .11*sc, col, k*.26*sc, .38*sc, .02*sc);         // bras
+    kBox(bu, .09*sc, .09*sc, .36*sc, col, k*.22*sc, .2*sc, .2*sc);          // avant-bras vers le tapis
+    kSph(bu, .05*sc, .04*sc, .06*sc, "#90caf9", k*.21*sc, .2*sc, .4*sc);     // gants
+  });
+  kCyl(bu, .06*sc, .06*sc, peau, 0, .6*sc, 0, "y", 10);
+  kSph(bu, .105*sc, .12*sc, .11*sc, peau, 0, .74*sc, .02*sc);               // tête
+  kSph(bu, .12*sc, .07*sc, .125*sc, "#ffffff", 0, .81*sc, .01*sc);          // charlotte
+  kBox(bu, .13*sc, .07*sc, .02*sc, "#e3f2fd", 0, .7*sc, .12*sc);           // masque
+}
+/* Croissant 3D : segments ellipsoïdaux le long d'un arc, effilés aux pointes. */
+function kCroissantAt(g, x, y, z, L, col, rotY){
+  const c = new THREE.Group(); c.position.set(x, y, z); c.rotation.y = rotY || 0; g.add(c);
+  const N = 5, R = L*.45, A = 2.4, cl = shade(col, .12);
+  for (let i = 0; i < N; i++){
+    const t = (i + .5)/N, a = -A/2 + A*t, sz = Math.pow(Math.sin(Math.PI*t), .75);
+    const e = kSph(c, L*.14*(.6 + .4*sz), L*.17*sz + .004, L*.2*sz + .006, i % 2 ? col : cl, Math.sin(a)*R, L*.15*sz, Math.cos(a)*R - R*.6);
+    e.rotation.y = a;
+  }
+}
+function kCroissantObj(g, w, d, h, col){ kCroissantAt(g, 0, 0, 0, w, col, 0); }
+function kPlaqueCroissants(g, w, d, h, col){
+  kBox(g, w, .012, d, col, 0, .006, 0, kShiny(col));
+  [-1, 1].forEach(k => { kBox(g, w, .02, .01, col, 0, .016, k*(d/2 - .005)); kBox(g, .01, .02, d, col, k*(w/2 - .005), .016, 0); });
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++)
+    kCroissantAt(g, -w/2 + w*(i + .5)/4, .012, -d/2 + d*(j + .5)/3, Math.min(w/4.4, d/2.7), "#d08a35", 0);
+}
+/* Cartons : fermé (adhésif) ou ouvert (parois minces, rabats ouverts vers l'extérieur). */
+function kCartonAt(g, w, d, h, col, ouvert, x, y, z){
+  const c = new THREE.Group(); c.position.set(x || 0, y || 0, z || 0); g.add(c);
+  if (!ouvert){
+    kBox(c, w, h, d, col, 0, h/2, 0);
+    kBox(c, w*1.002, .004, d*.04, "#9a7a4a", 0, h + .001, 0);
+    kBox(c, w*1.004, h*.04 + .002, Math.min(.05, d*.2), "#e8dcc0", 0, h + .002, 0);   // adhésif
+    [-1, 1].forEach(k => kBox(c, .004, h*.45, Math.min(.05, d*.2), "#e8dcc0", k*(w/2 + .002), h*.78, 0));
+    kBox(c, w*.3, h*.3, .003, "#f5f5f5", -w*.2, h*.55, d/2 + .002);          // étiquette
+    return;
+  }
+  const e = .006, fl = d/2, ci = shade(col, -.22);
+  kBox(c, w, e, d, ci, 0, e/2, 0);
+  [-1, 1].forEach(k => { kBox(c, w, h, e, col, 0, h/2, k*(d/2 - e/2)); kBox(c, e, h, d, col, k*(w/2 - e/2), h/2, 0); });
+  [-1, 1].forEach(k => {                                                         // rabats longs (côtés ±z)
+    const pv = new THREE.Group(); pv.position.set(0, h, k*d/2); pv.rotation.x = -k*.45; c.add(pv);
+    kBox(pv, w*.98, e, fl, shade(col, .1), 0, 0, k*fl/2);
+  });
+  [-1, 1].forEach(k => {                                                         // rabats courts (côtés ±x)
+    const pv = new THREE.Group(); pv.position.set(k*w/2, h, 0); pv.rotation.z = k*.45; c.add(pv);
+    kBox(pv, fl, e, d*.98, shade(col, .1), k*fl/2, 0, 0);
+  });
+}
+function kCarton(g, w, d, h, col, o){ kCartonAt(g, w, d, h, col, o && o.type === "carton_ouvert"); }
+/* Convoyeur 2 niveaux : tapis produit en haut (étroit, centré) et tapis de
+   retour en bas (large) ; aucun carter latéral, accès des deux côtés. */
+function kConv2Niv(g, w, d, h, col, o){
+  const hb = (o && o.hb) || .85, hh = (o && o.hh) || 1.2, lb = d*.86, lh = d*.55, deco = !(o && o.deco === false);
+  kBande(g, w, lb, hb - .015, 0, 0);                                         // retour (bas)
+  kJambes(g, w, lb*.84, hb - .07, 2);
+  kBande(g, w*.98, lh, hh - .015, 0, 0, "#f3f0e6");                          // produit (haut)
+  const n = Math.max(2, Math.round(w/2) + 1);                                // potences du tapis haut
+  for (let i = 0; i < n; i++){
+    const x = -w*.49 + .08 + (w*.98 - .16)*i/(n - 1);
+    [-1, 1].forEach(k => kCylI(g, .022, hh - hb - .05, x, hb + (hh - hb)/2 - .03, k*(lh/2 + .03), "y", 10));
+    kInox(g, .03, .03, lh + .1, x, hh - .1, 0);
+  }
+  kBox(g, .32, .22, .2, "#5b6673", w/2 + .12, hh - .12, -lh/2 + .1);          // motoréducteur haut
+  kBox(g, .32, .22, .2, "#5b6673", -w/2 - .12, hb - .15, lb/2 - .12);         // motoréducteur bas (sens inverse)
+  [-1, 1].forEach(k => {                                                        // arrêts d'urgence des deux côtés
+    kBox(g, .1, .12, .08, K_JAUNE, 0, hb - .12, k*(lb/2 + .07));
+    kCyl(g, .03, .03, "#d32f2f", 0, hb - .12, k*(lb/2 + .12), "z", 12);
+  });
+  if (deco){
+    for (let x = -w*.45; x < w*.45; x += .32)                                  // croissants sur le tapis produit
+      [-1, 1].forEach(k => kCroissantAt(g, x + (k > 0 ? .1 : 0), hh, k*lh*.22, .13, "#d08a35", Math.PI/2));
+    for (let x = -w*.4; x < w*.42; x += 1.1)                                   // cartons pleins sur le retour
+      [-1, 1].forEach(k => kCartonAt(g, .38, .28, .2, "#c8a06a", false, x, hb, k*(lb/2 - .17)));
+  }
+}
 /* =====================================================================
    Éléments non machines (v17) : hygiène, sanitaires, menuiseries, sécurité
    ===================================================================== */
@@ -4308,7 +4514,13 @@ const SHAPE3D = {
   door: kPorte3D,
   gate: kPortail,
   shower: kDouches,
-  assembly: kRassemblement
+  assembly: kRassemblement,
+  stool: (g, w, d, h, col) => kTabouret(g, w, d, h, col),
+  stool_op: kOpTabouret,
+  carton: kCarton,
+  croissant: kCroissantObj,
+  tray_croissant: kPlaqueCroissants,
+  conveyor2: kAlong(kConv2Niv)
 };
 
 function build3D(o){
@@ -5003,7 +5215,7 @@ function build3D(o){
       }
     }
   }
-  if (!o.arc){
+  if (!o.arc && !o.gen){
     const lab = makeLabel(o.label, def.shape === "zone" || def.shape === "parking" ? zc : "#1d2733");
     lab.position.y = (def.shape === "zone" || def.shape === "parking" ? Math.min(h, 3.2) : h) + .55;
     lab.name = "__label"; g.add(lab);
@@ -5013,7 +5225,7 @@ function build3D(o){
   return g;
 }
 function geoKey(o){
-  const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label];
+  const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label, o.hb || "", o.hh || "", o.deco === false ? "nd" : ""];
   if (o.type === "cloture" || o.type === "cloture_bar" || o.type === "barriere_secu") state.objects.forEach(p => { if (p.host && p.host.id === o.id) k.push(p.id + "@" + fmt(p.host.t, 2) + "/" + fmt(Math.max(p.w, p.d), 2)); });
   return k.join("|");
 }
@@ -6261,6 +6473,22 @@ function buildProps(){
           '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">consigne ' +
           (o.temp != null ? 'propre à la pièce' : 'de la classe') + '</div></div></div>'
         : '') +
+      (o.type === "conv_2niv"
+        ? '<hr class="sep"><div class="row"><label>Tapis haut</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-hh" step="0.05" min="0.5" value="' + (o.hh || 1.2) + '"></span>' +
+          '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">produit (aller)</div></div></div>' +
+          '<div class="row"><label>Tapis bas</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-hb" step="0.05" min="0.3" value="' + (o.hb || .85) + '"></span>' +
+          '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">retour (sens inverse)</div></div></div>' +
+          '<label class="chk"><input type="checkbox" id="c2-deco"' + (o.deco === false ? "" : " checked") + '> Croissants et cartons sur les tapis</label>' +
+          '<div class="row"><label>Postes / côté</label><div class="f"><span class="unit" data-u="×"><input type="number" id="c2-np" step="1" min="0" max="40" value="' + (o.postes != null ? o.postes : Math.max(1, Math.floor(Math.max(o.w, o.d)/1.2))) + '"></span>' +
+          '<select id="c2-tab"><option value="1"' + (o.tab === false ? "" : " selected") + '>sur tabouret</option><option value="0"' + (o.tab === false ? " selected" : "") + '>debout</option></select></div></div>' +
+          '<div class="row"><label>Côtés</label><div class="f"><select id="c2-cotes">' +
+          [["2", "Les deux côtés"], ["1", "Côté +Z seulement"], ["-1", "Côté −Z seulement"]].map(c2 => '<option value="' + c2[0] + '"' + (String(o.cotes || 2) === c2[0] ? " selected" : "") + '>' + c2[1] + '</option>').join("") +
+          '</select></div></div>' +
+          '<div class="split"><button class="btn sm" id="c2-gen">Placer les postes</button><button class="btn sm" id="c2-del">Retirer les postes</button></div>' +
+          '<p class="help">Les postes sont de vrais éléments (opérateurs sur tabouret ou debout), face au tapis : déplaçables et supprimables un à un. ' +
+          'Cliquer à nouveau sur « Placer les postes » les replace selon les réglages. ' +
+          (state.objects.some(p => p.gen === o.id) ? '<b>' + state.objects.filter(p => p.gen === o.id).length + ' poste(s) liés à ce convoyeur.</b>' : '') + '</p><hr class="sep">'
+        : '') +
       '<div class="row"><label>Position (X, Z)</label><div class="f">' + num("x", o.x) + num("z", o.z) + '</div></div>' +
       '<div class="row"><label>Élévation</label><div class="f">' + num("y", o.y || 0) + '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">emprise ' + fmt(o.w*o.d,1) + ' m²</div></div></div>' +
       '<div class="row"><label>Rotation</label><div class="f">' + num("rot", o.rot, 1, "°") +
@@ -6295,6 +6523,14 @@ function buildProps(){
       commit(); o.w = +b.dataset.bw; o.d = +b.dataset.bd; markDirty(); refreshProps(true);
     }));
     $("#p-del").addEventListener("click", deleteSelection);
+    if (o.type === "conv_2niv"){
+      const hauteurs = () => { commit(); o.hh = Math.max(.5, +$("#c2-hh").value || 1.2); o.hb = clamp(+$("#c2-hb").value || .85, .3, o.hh - .2);
+                               o.h = Math.round((o.hh + .1)*100)/100; markDirty(); refreshProps(true); };
+      $("#c2-hh").addEventListener("change", hauteurs); $("#c2-hb").addEventListener("change", hauteurs);
+      $("#c2-deco").addEventListener("change", e => { commit(); o.deco = e.target.checked; markDirty(); });
+      $("#c2-gen").addEventListener("click", () => placerPostes(o, +$("#c2-np").value, $("#c2-tab").value === "1", +$("#c2-cotes").value));
+      $("#c2-del").addEventListener("click", () => { commit(); state.objects = state.objects.filter(p => p.gen !== o.id); markDirty(); refreshAll(); refreshProps(true); });
+    }
     return;
   }
   el.innerHTML =
@@ -6401,6 +6637,34 @@ function deleteSelection(){
   state.pipes = state.pipes.filter(pp => state.selection.indexOf(pp.id) < 0);
   state.selection = [];
   refreshAll(); toast("Éléments supprimés");
+}
+/* Postes de travail le long d'un convoyeur, d'un côté ou des deux, tournés vers le tapis. */
+function placerPostes(cv, n, tabouret, cotes){
+  n = clamp(Math.round(n || 0), 0, 40);
+  commit();
+  state.objects = state.objects.filter(p => p.gen !== cv.id);
+  cv.postes = n; cv.tab = !!tabouret; cv.cotes = cotes || 2;
+  const def = BY_ID[tabouret ? "tabouret_op" : "operateur"];
+  const long = cv.w >= cv.d, L = long ? cv.w : cv.d, D = long ? cv.d : cv.w;
+  const off = D/2 + (tabouret ? .42 : .3);
+  const cs = cotes === 1 ? [1] : cotes === -1 ? [-1] : [-1, 1];
+  cs.forEach(k => {
+    for (let i = 0; i < n; i++){
+      const t = -L/2 + L*(i + .5)/n;
+      const loc = long ? {x:t, z:k*off} : {x:k*off, z:t};                     // position dans le repère du convoyeur
+      const face = long ? {x:0, z:-k} : {x:-k, z:0};                            // regard vers l'axe du tapis
+      const pw = rot2(loc.x, loc.z, cv.rot), fw = rot2(face.x, face.z, cv.rot);
+      let rot = Math.atan2(fw.z, fw.x)*180/Math.PI - 90;
+      rot = Math.round((((rot % 360) + 360) % 360)*100)/100;
+      const o = {id:uid(), type:def.id, cat:def.cat, label:def.label, zone:cv.zone || def.zone,
+                 x:Math.round((cv.x + pw.x)*1000)/1000, z:Math.round((cv.z + pw.z)*1000)/1000, y:0,
+                 w:def.w, d:def.d, h:def.h, rot:rot, locked:false, note:def.note || "", gen:cv.id};
+      if (def.color) o.color = def.color;
+      state.objects.push(o);
+    }
+  });
+  toast(n ? (n*cs.length) + " poste(s) placé(s) le long du convoyeur" : "Postes retirés");
+  markDirty(); refreshAll(); refreshProps(true);
 }
 function duplicateSelection(){
   const sel = selected(); if (!sel.length) return;
