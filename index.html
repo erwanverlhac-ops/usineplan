@@ -683,6 +683,7 @@ const CATALOG = [
      les orienter, puis les relier par des convoyeurs droits et courbes. */
   {id:"conv_courbe90", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor_curve", sweep:90, label:"Convoyeur courbe 90°", w:2.2, d:2.2, h:.95, color:"#aab6c4", zone:"propre", note:"Rayon extérieur = largeur de l'emprise. Entrée par le bord gauche, sortie par le bord haut (avant rotation) : tourner l'élément pour choisir le sens du virage."},
   {id:"conv_courbe45", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor_curve", sweep:45, label:"Convoyeur courbe 45°", w:2.2, d:2.2, h:.95, color:"#aab6c4", zone:"propre", note:"Rayon extérieur = largeur de l'emprise. Entrée par le bord gauche, virage de 45° vers le haut (avant rotation)."},
+  {id:"cond_ergo", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor_pack", label:"Ligne de conditionnement ergonomique", w:6, d:1.3, h:2.1, color:"#aab6c4", zone:"propre", note:"Produit sur le tapis haut, cartons remplis sur des tablettes inclinées vers l'opérateur, puis poussés au centre sur un couloir à rouleaux en pente qui les emmène vers la sortie (rallonge et butée d'accumulation). Tapis haut suspendu à des portiques placés entre les postes : rien ne gêne sous le tapis. Régler pente, inclinaison, rallonge et postes dans le panneau de propriétés."},
   {id:"conv_2niv", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"conveyor2", label:"Convoyeur 2 niveaux (produit / retour)", w:6, d:.8, h:1.3, color:"#aab6c4", zone:"propre", note:"Tapis produit en haut, tapis de retour en bas en sens inverse (cartons pleins, déchets). Pas de carter latéral : accès des deux côtés. Régler les hauteurs et générer les postes dans le panneau de propriétés."},
   {id:"conv_liaison", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"line_module", kind:"belt", label:"Convoyeur de liaison", w:3, d:1, h:.95, color:"#aab6c4", zone:"propre", note:"Tapis droit de transfert entre deux modules : régler la longueur (L) à la demande."},
   {id:"mod_petrissage", fam:"Lignes modulaires — convoyeurs et modules", cat:"equip", shape:"line_module", kind:"petrissage", label:"Îlot de pétrissage (pétrins, rail de cuves, basculeur)", w:5.4, d:13.5, h:3.2, color:"#b6c2cf", zone:"propre", note:"Module de tête de la ligne Mecatherm : deux pétrins spirale, cuves sur rail, élévateur-basculeur, dosage eau et ingrédients."},
@@ -1184,6 +1185,16 @@ function pictoRassemblement(g, cx, cy, S){
   });
   g.restore();
 }
+/* Abscisses des portiques d'un convoyeur à postes : aux extrémités et entre deux postes,
+   jamais devant un opérateur, espacés de 3 m au plus. */
+function portiquesX(L, n){
+  n = Math.max(1, Math.round(n || Math.max(1, Math.floor(L/1.2))));
+  const pas = L/n, k = Math.max(1, Math.ceil(3/pas - 1e-6)), xs = [];
+  for (let i = 0; i <= n; i += k) xs.push(-L/2 + i*pas);
+  if (Math.abs(xs[xs.length - 1] - L/2) > 1e-6) xs.push(L/2);
+  return xs;
+}
+function postesDefaut(o){ return o.postes != null ? o.postes : Math.max(1, Math.floor(Math.max(o.w, o.d)/1.2)); }
 /* Croissant vu de dessus : croissant de lune galbé, nervures. */
 function pictoCroissant(g, cx, cy, W, H, col){
   const rx = W/2, ry = H/2;
@@ -1454,6 +1465,46 @@ function drawShape(g, def, o, W, H, thumb){
         pictoCroissant(g, x + W*(i + .5)/4, y + H*(j + .5)/3, W*.21, H*.24, "#d08a35");
       break;
     }
+    case "conveyor_pack": {                              // ligne de conditionnement ergonomique
+      const hz = W >= H, L = hz ? W : H, D = hz ? H : W, Lm = Math.max(o.w, o.d, .01), sc = L / Lm;
+      g.save(); if (!hz) g.rotate(Math.PI/2);
+      const lx = -L/2, so = o.sortie === -1 ? -1 : 1, rall = (o.rall != null ? o.rall : 2)*sc;
+      const lc = Math.min(.5*sc, D*.4), ls = (D - lc)/2;
+      g.fillStyle = "#dfe5ea"; g.fillRect(lx, -D/2, L, D);
+      g.strokeStyle = shade(col, -.45); g.lineWidth = 1.2; g.strokeRect(lx, -D/2, L, D);
+      [-1, 1].forEach(k => {                                                      // tablettes inclinées vers l'opérateur
+        const y0 = k > 0 ? lc/2 : -D/2, y1 = y0 + ls;
+        g.fillStyle = "#c9d2da"; g.fillRect(lx, y0, L, ls);
+        g.strokeStyle = "rgba(90,102,118,.55)"; g.lineWidth = .8; g.beginPath();
+        for (let i = lx + 4; i < lx + L; i += Math.max(6, sc*.4)){ const yh = k > 0 ? y0 : y1, yb = k > 0 ? y1 : y0;
+          g.moveTo(i, yh + (yb - yh)*.25); g.lineTo(i, yb - (yb - yh)*.2); g.moveTo(i - 2, yb - (yb - yh)*.35); g.lineTo(i, yb - (yb - yh)*.2); g.lineTo(i + 2, yb - (yb - yh)*.35); }
+        g.stroke();
+        g.fillStyle = "#7d8994"; g.fillRect(lx, k > 0 ? D/2 - 1.5 : -D/2, L, 1.5);   // butée côté opérateur
+      });
+      const xa = so > 0 ? lx : lx - rall, xb = so > 0 ? lx + L + rall : lx + L;   // couloir central + rallonge
+      g.fillStyle = "#eef1f4"; g.fillRect(xa, -lc/2, xb - xa, lc);
+      g.strokeStyle = "rgba(90,102,118,.6)"; g.lineWidth = .7; g.beginPath();
+      for (let i = xa + 2; i < xb; i += Math.max(2.5, sc*.1)){ g.moveTo(i, -lc/2 + 1); g.lineTo(i, lc/2 - 1); }
+      g.stroke();
+      g.strokeStyle = "#5b6673"; g.lineWidth = 1.4; g.strokeRect(xa, -lc/2, xb - xa, lc);
+      if (rall > 0){
+        g.setLineDash([5, 3]); g.strokeStyle = shade(col, -.3);
+        g.strokeRect(so > 0 ? lx + L : lx - rall, -lc/2 - 3, rall, lc + 6); g.setLineDash([]);
+        g.fillStyle = "#d32f2f"; g.fillRect(so > 0 ? xb - 2 : xa, -lc/2, 2, lc);   // butée d'accumulation
+      }
+      g.strokeStyle = "#0b7ea8"; g.lineWidth = 1.6; g.beginPath();                 // sens des cartons (pente)
+      const ax0 = lx + L*.2, ax1 = lx + L*.8, t = so > 0 ? ax1 : ax0;
+      g.moveTo(ax0, 0); g.lineTo(ax1, 0); g.moveTo(t - so*6, -4); g.lineTo(t, 0); g.lineTo(t - so*6, 4); g.stroke();
+      g.setLineDash([6, 4]); g.strokeStyle = shade(col, -.45); g.lineWidth = 1;    // tapis produit au-dessus (contour)
+      g.strokeRect(lx + L*.01, -lc*.5 - 2, L*.98, lc + 4); g.setLineDash([]);
+      g.fillStyle = "#5b6673";                                                    // pieds des portiques
+      portiquesX(Lm, postesDefaut(o)).forEach(px => [-1, 1].forEach(k => g.fillRect(px*sc - 2, k*(D/2 + 2) - 2, 4, 4)));
+      if (D > 26){
+        g.fillStyle = "#38424f"; g.font = "600 9px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText("cartons → pente " + fmt(o.pente != null ? o.pente : 3, 1) + " % · produit à " + fmt(o.hh || 1.2, 2) + " m", 0, lc/2 + ls*.5);
+      }
+      g.restore(); break;
+    }
     case "conveyor2": {                                  // convoyeur 2 niveaux : retour en bas (large), produit en haut (étroit)
       const hz = W >= H, L = hz ? W : H, D = hz ? H : W;
       g.save(); if (!hz) g.rotate(Math.PI/2);
@@ -1473,9 +1524,9 @@ function drawShape(g, def, o, W, H, thumb){
       g.strokeStyle = shade(col, -.35); g.lineWidth = 1.2; g.beginPath();
       for (let i = lx + sp; i < lx + L - sp*.5; i += sp){ g.moveTo(i - dh*.12, -dh*.22); g.lineTo(i, 0); g.lineTo(i - dh*.12, dh*.22); }
       g.stroke();
-      const pas = Math.max(4, L / Math.max(2, Math.round(Math.max(o.w, o.d)/2)));  // supports du tapis haut
+      const sc2 = L / Math.max(o.w, o.d, .01);                                    // pieds des portiques (hors zone de travail)
       g.fillStyle = "#5b6673";
-      for (let i = lx; i <= lx + L + .1; i += pas) [-1, 1].forEach(k => g.fillRect(i - 1.5, k*dh/2 - 1.5, 3, 3));
+      portiquesX(Math.max(o.w, o.d), postesDefaut(o)).forEach(px => [-1, 1].forEach(k => g.fillRect(px*sc2 - 2, k*(D/2 + 2) - 2, 4, 4)));
       if (D > 22){
         g.fillStyle = "#38424f"; g.font = "600 9px system-ui,sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
         g.fillText("haut " + fmt(o.hh || 1.2, 2) + " m · bas " + fmt(o.hb || .85, 2) + " m", lx + 4, ly + ym + 7);
@@ -3802,6 +3853,65 @@ function kCartonAt(g, w, d, h, col, ouvert, x, y, z){
   });
 }
 function kCarton(g, w, d, h, col, o){ kCartonAt(g, w, d, h, col, o && o.type === "carton_ouvert"); }
+/* Portiques : pieds à l'extérieur de la ligne (entre les postes), traverse haute,
+   suspentes qui portent le tapis haut par-dessus : aucun montant sous le tapis. */
+function kPortiques(g, w, d, hh, lh, xs){
+  const ht = hh + .75, zp = d/2 + .05;
+  xs.forEach(x0 => {
+    const x = Math.max(-w/2 + .04, Math.min(w/2 - .04, x0));
+    [-1, 1].forEach(k => {
+      kInox(g, .06, ht, .06, x, ht/2, k*zp);
+      kCyl(g, .05, .03, K_NOIR, x, .015, k*zp, "y", 12);
+      kCylI(g, .012, ht - hh - .02, x, hh + (ht - hh)/2, k*(lh/2 + .03), "y", 8);   // suspentes
+    });
+    kInox(g, .06, .08, d + .16, x, ht - .04, 0);                                     // traverse
+    kInox(g, .04, .04, lh + .1, x, hh - .07, 0);                                     // berceau sous le tapis
+  });
+  kInox(g, w, .06, .05, 0, ht - .04, 0, K_INOX_F);                                  // lisse haute longitudinale
+}
+/* Ligne de conditionnement ergonomique : tapis produit haut suspendu,
+   tablettes de remplissage inclinées vers chaque opérateur, couloir central
+   à rouleaux libres en pente vers la sortie, rallonge et butée d'accumulation. */
+function kCondErgo(g, w, d, h, col, o){
+  o = o || {};
+  const hh = o.hh || 1.2, hb = o.hb || .85, so = o.sortie === -1 ? -1 : 1;
+  const pente = (o.pente != null ? o.pente : 3)/100, incl = (o.incl != null ? o.incl : 15)*Math.PI/180;
+  const rall = o.rall != null ? o.rall : 2, lc = Math.min(.5, d*.4), ls = (d - lc)/2 - .03, lh = Math.min(lc, .5);
+  const deco = o.deco !== false, n = postesDefaut(o);
+  kJambes(g, w, d - .12, hb - .25, 2);                                            // châssis bas
+  [-1, 1].forEach(k => kInox(g, w, .06, .04, 0, hb - .25, k*(d/2 - .06)));
+  [-1, 1].forEach(k => {                                                           // tablettes inclinées
+    const zc = k*(lc/2 + .03 + ls/2);
+    const t = new THREE.Group(); t.position.set(0, hb, zc); t.rotation.x = k*incl; g.add(t);
+    kInox(t, w*.98, .02, ls, 0, 0, 0);
+    kInox(t, w*.98, .06, .02, 0, .03, k*(ls/2 - .01));                           // butée côté opérateur
+    for (let x = -w*.45; x <= w*.45; x += 1.5) kInox(g, .03, .25, .03, x, hb - .125, zc);
+    if (deco) for (let i = 0; i < n; i++)                                          // cartons ouverts en cours de remplissage
+      kCartonAt(t, .38, .28, .2, "#c8a06a", true, -w/2 + w*(i + .5)/n, .01, 0);
+  });
+  const L = w + rall, xc = so*rall/2, dz = L*pente;                                 // couloir gravitaire
+  const H0 = hb - .02, cg = new THREE.Group(); cg.position.set(xc, H0 - dz/2, 0); g.add(cg);
+  const lane = new THREE.Group(); lane.rotation.z = -so*Math.atan(pente); cg.add(lane);
+  const nr = Math.max(4, Math.round(L/.1));
+  for (let i = 0; i <= nr; i++) kCylI(lane, .022, lc, -L/2 + L*i/nr, 0, 0, "z", 8);
+  [-1, 1].forEach(k => kInox(lane, L, .08, .02, 0, .02, k*(lc/2 + .015)));       // guides latéraux
+  if (rall > 0){ kBox(lane, .04, .14, lc, "#d32f2f", so*(L/2 - .02), .08, 0); }   // butée d'accumulation
+  const hAt = x => H0 - dz/2 - so*(x - xc)*pente;                                  // hauteur du couloir en x
+  for (let x = -L/2 + .3; x <= L/2; x += 1.6){                                     // pieds réglables du couloir
+    const xx = xc + x;
+    [-1, 1].forEach(k => kCylI(g, .025, hAt(xx) - .05, xx, (hAt(xx) - .05)/2, k*(lc/2 + .03), "y", 8));
+  }
+  if (deco) for (let x = -L/2 + .5; x < L/2 - .3; x += 1.2)                        // cartons finis qui partent
+    kCartonAt(lane, .38, .28, .2, "#c8a06a", false, x, .022, 0);
+  kBande(g, w*.98, lh, hh - .015, 0, 0, "#f3f0e6");                                // tapis produit
+  kPortiques(g, w, d, hh, lh, portiquesX(w, n));
+  kBox(g, .32, .22, .2, "#5b6673", -so*(w/2 + .12), hh - .12, 0);                   // motoréducteur
+  [-1, 1].forEach(k => {                                                            // arrêts d'urgence
+    kBox(g, .1, .12, .08, K_JAUNE, -so*(w/2 - .3), hb - .3, k*(d/2 + .02));
+    kCyl(g, .03, .03, "#d32f2f", -so*(w/2 - .3), hb - .3, k*(d/2 + .07), "z", 12);
+  });
+  if (deco) for (let x = -w*.45; x < w*.45; x += .3) kCroissantAt(g, x, hh, 0, .13, "#d08a35", Math.PI/2);
+}
 /* Convoyeur 2 niveaux : tapis produit en haut (étroit, centré) et tapis de
    retour en bas (large) ; aucun carter latéral, accès des deux côtés. */
 function kConv2Niv(g, w, d, h, col, o){
@@ -3809,12 +3919,7 @@ function kConv2Niv(g, w, d, h, col, o){
   kBande(g, w, lb, hb - .015, 0, 0);                                         // retour (bas)
   kJambes(g, w, lb*.84, hb - .07, 2);
   kBande(g, w*.98, lh, hh - .015, 0, 0, "#f3f0e6");                          // produit (haut)
-  const n = Math.max(2, Math.round(w/2) + 1);                                // potences du tapis haut
-  for (let i = 0; i < n; i++){
-    const x = -w*.49 + .08 + (w*.98 - .16)*i/(n - 1);
-    [-1, 1].forEach(k => kCylI(g, .022, hh - hb - .05, x, hb + (hh - hb)/2 - .03, k*(lh/2 + .03), "y", 10));
-    kInox(g, .03, .03, lh + .1, x, hh - .1, 0);
-  }
+  kPortiques(g, w, d, hh, lh, portiquesX(w, postesDefaut(o || {w:w, d:d})));   // tapis haut suspendu : rien dessous
   kBox(g, .32, .22, .2, "#5b6673", w/2 + .12, hh - .12, -lh/2 + .1);          // motoréducteur haut
   kBox(g, .32, .22, .2, "#5b6673", -w/2 - .12, hb - .15, lb/2 - .12);         // motoréducteur bas (sens inverse)
   [-1, 1].forEach(k => {                                                        // arrêts d'urgence des deux côtés
@@ -4520,7 +4625,8 @@ const SHAPE3D = {
   carton: kCarton,
   croissant: kCroissantObj,
   tray_croissant: kPlaqueCroissants,
-  conveyor2: kAlong(kConv2Niv)
+  conveyor2: kAlong(kConv2Niv),
+  conveyor_pack: kAlong(kCondErgo)
 };
 
 function build3D(o){
@@ -5225,7 +5331,7 @@ function build3D(o){
   return g;
 }
 function geoKey(o){
-  const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label, o.hb || "", o.hh || "", o.deco === false ? "nd" : ""];
+  const k = [o.type, o.w, o.d, o.h, o.color || "", o.zone, o.label, o.hb || "", o.hh || "", o.deco === false ? "nd" : "", o.postes == null ? "" : o.postes, o.pente == null ? "" : o.pente, o.incl == null ? "" : o.incl, o.rall == null ? "" : o.rall, o.sortie || ""];
   if (o.type === "cloture" || o.type === "cloture_bar" || o.type === "barriere_secu") state.objects.forEach(p => { if (p.host && p.host.id === o.id) k.push(p.id + "@" + fmt(p.host.t, 2) + "/" + fmt(Math.max(p.w, p.d), 2)); });
   return k.join("|");
 }
@@ -6473,11 +6579,19 @@ function buildProps(){
           '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">consigne ' +
           (o.temp != null ? 'propre à la pièce' : 'de la classe') + '</div></div></div>'
         : '') +
-      (o.type === "conv_2niv"
+      (o.type === "conv_2niv" || o.type === "cond_ergo"
         ? '<hr class="sep"><div class="row"><label>Tapis haut</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-hh" step="0.05" min="0.5" value="' + (o.hh || 1.2) + '"></span>' +
           '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">produit (aller)</div></div></div>' +
-          '<div class="row"><label>Tapis bas</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-hb" step="0.05" min="0.3" value="' + (o.hb || .85) + '"></span>' +
-          '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">retour (sens inverse)</div></div></div>' +
+          '<div class="row"><label>' + (o.type === "cond_ergo" ? "Remplissage" : "Tapis bas") + '</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-hb" step="0.05" min="0.3" value="' + (o.hb || .85) + '"></span>' +
+          '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">' + (o.type === "cond_ergo" ? "tablettes et départ du couloir" : "retour (sens inverse)") + '</div></div></div>' +
+          (o.type === "cond_ergo"
+            ? '<div class="row"><label>Pente couloir</label><div class="f"><span class="unit" data-u="%"><input type="number" id="c2-pente" step="0.5" min="0" max="10" value="' + (o.pente != null ? o.pente : 3) + '"></span>' +
+              '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">sortie à ' + fmt((o.hb || .85) - (Math.max(o.w, o.d) + (o.rall != null ? o.rall : 2))*(o.pente != null ? o.pente : 3)/100, 2) + ' m</div></div></div>' +
+              '<div class="row"><label>Inclinaison</label><div class="f"><span class="unit" data-u="°"><input type="number" id="c2-incl" step="1" min="0" max="30" value="' + (o.incl != null ? o.incl : 15) + '"></span>' +
+              '<div style="flex:1;color:var(--ink-3);font-size:10.5px;align-self:center">tablettes vers l\'opérateur</div></div></div>' +
+              '<div class="row"><label>Rallonge</label><div class="f"><span class="unit" data-u="m"><input type="number" id="c2-rall" step="0.5" min="0" max="20" value="' + (o.rall != null ? o.rall : 2) + '"></span>' +
+              '<select id="c2-sortie"><option value="1"' + (o.sortie === -1 ? "" : " selected") + '>sortie côté +X</option><option value="-1"' + (o.sortie === -1 ? " selected" : "") + '>sortie côté −X</option></select></div></div>'
+            : '') +
           '<label class="chk"><input type="checkbox" id="c2-deco"' + (o.deco === false ? "" : " checked") + '> Croissants et cartons sur les tapis</label>' +
           '<div class="row"><label>Postes / côté</label><div class="f"><span class="unit" data-u="×"><input type="number" id="c2-np" step="1" min="0" max="40" value="' + (o.postes != null ? o.postes : Math.max(1, Math.floor(Math.max(o.w, o.d)/1.2))) + '"></span>' +
           '<select id="c2-tab"><option value="1"' + (o.tab === false ? "" : " selected") + '>sur tabouret</option><option value="0"' + (o.tab === false ? " selected" : "") + '>debout</option></select></div></div>' +
@@ -6485,6 +6599,7 @@ function buildProps(){
           [["2", "Les deux côtés"], ["1", "Côté +Z seulement"], ["-1", "Côté −Z seulement"]].map(c2 => '<option value="' + c2[0] + '"' + (String(o.cotes || 2) === c2[0] ? " selected" : "") + '>' + c2[1] + '</option>').join("") +
           '</select></div></div>' +
           '<div class="split"><button class="btn sm" id="c2-gen">Placer les postes</button><button class="btn sm" id="c2-del">Retirer les postes</button></div>' +
+          (o.type === "cond_ergo" ? '<p class="help">Les pieds des portiques se placent entre les postes : aucun montant devant un opérateur ni sous le tapis haut.</p>' : '') +
           '<p class="help">Les postes sont de vrais éléments (opérateurs sur tabouret ou debout), face au tapis : déplaçables et supprimables un à un. ' +
           'Cliquer à nouveau sur « Placer les postes » les replace selon les réglages. ' +
           (state.objects.some(p => p.gen === o.id) ? '<b>' + state.objects.filter(p => p.gen === o.id).length + ' poste(s) liés à ce convoyeur.</b>' : '') + '</p><hr class="sep">'
@@ -6523,12 +6638,18 @@ function buildProps(){
       commit(); o.w = +b.dataset.bw; o.d = +b.dataset.bd; markDirty(); refreshProps(true);
     }));
     $("#p-del").addEventListener("click", deleteSelection);
-    if (o.type === "conv_2niv"){
+    if (o.type === "conv_2niv" || o.type === "cond_ergo"){
+      if ($("#c2-pente")){
+        const cfg = () => { commit(); o.pente = clamp(+$("#c2-pente").value || 0, 0, 10); o.incl = clamp(+$("#c2-incl").value || 0, 0, 30);
+                            o.rall = clamp(+$("#c2-rall").value || 0, 0, 20); o.sortie = +$("#c2-sortie").value; markDirty(); refreshProps(true); };
+        ["#c2-pente", "#c2-incl", "#c2-rall", "#c2-sortie"].forEach(sel => $(sel).addEventListener("change", cfg));
+      }
       const hauteurs = () => { commit(); o.hh = Math.max(.5, +$("#c2-hh").value || 1.2); o.hb = clamp(+$("#c2-hb").value || .85, .3, o.hh - .2);
                                o.h = Math.round((o.hh + .1)*100)/100; markDirty(); refreshProps(true); };
       $("#c2-hh").addEventListener("change", hauteurs); $("#c2-hb").addEventListener("change", hauteurs);
       $("#c2-deco").addEventListener("change", e => { commit(); o.deco = e.target.checked; markDirty(); });
       $("#c2-gen").addEventListener("click", () => placerPostes(o, +$("#c2-np").value, $("#c2-tab").value === "1", +$("#c2-cotes").value));
+      $("#c2-np").addEventListener("change", e => { commit(); o.postes = clamp(Math.round(+e.target.value || 0), 0, 40); markDirty(); });
       $("#c2-del").addEventListener("click", () => { commit(); state.objects = state.objects.filter(p => p.gen !== o.id); markDirty(); refreshAll(); refreshProps(true); });
     }
     return;
